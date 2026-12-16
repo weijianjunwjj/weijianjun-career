@@ -7,11 +7,13 @@ withDefaults(
     label?: string
     variant?: 'ghost' | 'primary' | 'portal' | 'link'
     compact?: boolean
+    mode?: 'preview' | 'download'
   }>(),
   {
     label: '下载简历',
     variant: 'ghost',
     compact: false,
+    mode: 'download',
   },
 )
 </script>
@@ -19,12 +21,18 @@ withDefaults(
 <template>
   <a
     :href="RESUME_HREF"
-    :download="RESUME_FILENAME"
+    :download="mode === 'download' ? RESUME_FILENAME : undefined"
+    :target="mode === 'preview' ? '_blank' : undefined"
+    :rel="mode === 'preview' ? 'noopener noreferrer' : undefined"
     class="btn"
     :class="[`btn-${variant}`, compact ? 'btn-sm' : '']"
-    :aria-label="`${label}（${RESUME_FILENAME}）`"
+    :aria-label="
+      mode === 'preview'
+        ? `${label}（新标签页浏览器原生预览 ${RESUME_FILENAME}）`
+        : `${label}（${RESUME_FILENAME}）`
+    "
   >
-    <AppIcon name="download" :size="compact ? 14 : 15" />
+    <AppIcon :name="mode === 'preview' ? 'arrow-up-right' : 'download'" :size="compact ? 14 : 15" />
     <span>{{ label }}</span>
   </a>
 </template>

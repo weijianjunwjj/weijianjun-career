@@ -8,12 +8,13 @@ import routes from './src/work/routes.json' with { type: 'json' }
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 
 const ROUTE_TITLES = {
-  '/projects/courier': '01 中邮通快递双端（逍遥邮） · 工程证据｜魏建军',
-  '/projects/courier/mini': '01 中邮通微信小程序 · 真机与支付分证据｜魏建军',
-  '/projects/courier/admin': '01 中邮通运营管理后台 · 订单与对账证据｜魏建军',
-  '/projects/analytics': '02 友谊时光 EBI 与微前端治理 · 工程证据｜魏建军',
-  '/projects/lowcode': '03 企业级低代码引擎交互沙盒 · 工程证据｜魏建军',
-  '/projects/liveshop': '04 LiveShop 海外社交电商双端 · 工程证据｜魏建军',
+  '/projects/aichat': '01 AIChat 多模型讨论与长期记忆 · 产品证据｜魏建军',
+  '/projects/courier': '02 中邮通快递双端（逍遥邮） · 工程证据｜魏建军',
+  '/projects/courier/mini': '02 中邮通微信小程序 · 真机与支付分证据｜魏建军',
+  '/projects/courier/admin': '02 中邮通运营管理后台 · 订单与对账证据｜魏建军',
+  '/projects/analytics': '03 友谊时光 EBI 与微前端治理 · 工程证据｜魏建军',
+  '/projects/lowcode': '04 企业级低代码引擎交互沙盒 · 工程证据｜魏建军',
+  '/projects/liveshop': '05 LiveShop 海外社交电商双端 · 工程证据｜魏建军',
 }
 
 export default defineConfig(({ mode }) => {

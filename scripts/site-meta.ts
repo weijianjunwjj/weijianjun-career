@@ -43,7 +43,10 @@ export function socialTags(env: Record<string, string | undefined>) {
     { tag: 'meta', attrs: { name: 'twitter:image', content: new URL('og.png', siteUrl).href } },
     {
       tag: 'meta',
-      attrs: { name: 'twitter:image:alt', content: '魏建军 · 高级前端工程师｜AI 应用工程化' },
+      attrs: {
+        name: 'twitter:image:alt',
+        content: profile.meta.title,
+      },
     },
     { tag: 'link', attrs: { rel: 'canonical', href: siteUrl } },
   ]

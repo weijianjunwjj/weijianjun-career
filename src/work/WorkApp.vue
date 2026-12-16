@@ -9,6 +9,7 @@ import CourierCaseSection from './components/CourierCaseSection.vue'
 import AnalyticsCaseSection from './components/AnalyticsCaseSection.vue'
 import LowcodeCaseSection from './components/LowcodeCaseSection.vue'
 import LiveshopCaseSection from './components/LiveshopCaseSection.vue'
+import AichatCaseSection from './components/AichatCaseSection.vue'
 import { links } from '../data/links.ts'
 import { profile } from '../data/profile.ts'
 import { RESUME_FILENAME } from '../data/siteConfig.ts'
@@ -36,13 +37,19 @@ const shortCommit = buildCommit.length > 10 ? buildCommit.slice(0, 7) : buildCom
 
 const CASE_TITLES: Record<WorkCaseId, string> = {
   all: `工程项目体验中心 · ${profile.name}｜${profile.positioning}`,
-  courier: `01 中邮通快递双端（逍遥邮） · 工程证据｜${profile.name}`,
-  analytics: `02 友谊时光 EBI 与微前端治理 · 工程证据｜${profile.name}`,
-  lowcode: `03 企业级低代码引擎交互沙盒 · 工程证据｜${profile.name}`,
-  liveshop: `04 LiveShop 海外社交电商双端 · 工程证据｜${profile.name}`,
+  aichat: `01 AIChat 多模型讨论与长期记忆 · 产品证据｜${profile.name}`,
+  courier: `02 中邮通快递双端（逍遥邮） · 工程证据｜${profile.name}`,
+  analytics: `03 友谊时光 EBI 与微前端治理 · 工程证据｜${profile.name}`,
+  lowcode: `04 企业级低代码引擎交互沙盒 · 工程证据｜${profile.name}`,
+  liveshop: `05 LiveShop 海外社交电商双端 · 工程证据｜${profile.name}`,
 }
 
 const CASE_ANCHORS: Record<Exclude<WorkCaseId, 'all'>, { label: string; href: string }[]> = {
+  aichat: [
+    { label: '高清运行截图', href: '#aichat-shots' },
+    { label: '架构边界', href: '#aichat-architecture' },
+    { label: '三项取舍', href: '#aichat-decisions' },
+  ],
   courier: [
     { label: '双端录屏与截图', href: '#courier-evidence' },
     { label: '异步出单状态机', href: '#courier-simulator' },
@@ -86,11 +93,11 @@ const siblingCases = computed(() => {
 
 function updateDocumentTitle() {
   if (activeCase.value === 'courier' && courierSubView.value === 'mini') {
-    document.title = `01 中邮通微信小程序 · 真机与支付分证据｜${profile.name}`
+    document.title = `02 中邮通微信小程序 · 真机与支付分证据｜${profile.name}`
     return
   }
   if (activeCase.value === 'courier' && courierSubView.value === 'admin') {
-    document.title = `01 中邮通运营管理后台 · 订单与对账证据｜${profile.name}`
+    document.title = `02 中邮通运营管理后台 · 订单与对账证据｜${profile.name}`
     return
   }
   document.title = CASE_TITLES[activeCase.value]
@@ -133,6 +140,8 @@ function syncFromLocation() {
     activeCase.value = 'lowcode'
   } else if (path === '/projects/liveshop') {
     activeCase.value = 'liveshop'
+  } else if (path === '/projects/aichat') {
+    activeCase.value = 'aichat'
   } else {
     activeCase.value = 'all'
     courierSubView.value = 'overview'
@@ -215,9 +224,9 @@ onBeforeUnmount(() => {
                 <span class="mono hero-domain">work.weijianjun.me · 技术验证索引台</span>
               </div>
 
-              <h1 class="work-hero-title">真实业务 · 工程证据项目索引</h1>
+              <h1 class="work-hero-title">AIChat 与真实业务证据</h1>
               <p class="work-hero-lead">
-                按业务复杂度与高级前端区分度排布四大真实体系。点击任意项目，首屏直达该项目价值结论、脱敏实拍、录屏、交互沙盒与工程取舍，无需在巨型长页中翻找。
+                AIChat 放在第一位，说明我怎么定 AI 应用的需求、界面和工程边界。其后是四个商业项目。点进任意一项，首屏就是价值结论、高清截图和取舍。
               </p>
 
               <div class="work-hero-actions">
@@ -238,12 +247,12 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- 2x2 Visual Project Index Grid -->
-          <div class="index-grid" aria-label="四大真实工程案例导航">
+          <div class="index-grid" aria-label="AIChat 与四个真实工程案例导航">
             <article
               v-for="card in workIndexCards"
               :key="card.id"
               class="glass-panel glass-panel-interactive index-card"
-              :class="`tone-${card.accent}`"
+              :class="[`tone-${card.accent}`, { 'is-lead': card.id === 'aichat' }]"
             >
               <a
                 :href="card.path"
@@ -314,10 +323,10 @@ onBeforeUnmount(() => {
               @click.prevent="navigateTo({ caseId: 'all', path: '/' })"
             >
               <AppIcon name="arrow-left" :size="14" />
-              <span>返回 4 项目索引</span>
+              <span>返回 {{ workIndexCards.length }} 项目索引</span>
             </a>
             <span v-if="activeCardMeta" class="mono context-crumb">
-              {{ activeCardMeta.number }} / 04 · {{ activeCardMeta.tier }}
+              {{ activeCardMeta.number }} / 0{{ workIndexCards.length }} · {{ activeCardMeta.tier }}
             </span>
           </div>
 
@@ -335,6 +344,8 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Focused Individual Case Section (Zero duplicated hero above!) -->
+      <AichatCaseSection v-if="activeCase === 'aichat'" @open-media="handleOpenMedia" />
+
       <CourierCaseSection
         v-if="activeCase === 'courier'"
         :sub-view="courierSubView"
@@ -377,7 +388,7 @@ onBeforeUnmount(() => {
             @click.prevent="navigateTo({ caseId: 'all', path: '/' })"
           >
             <span class="mono pager-dir">← 索引总览</span>
-            <strong class="pager-title">返回全部 4 个真实业务项目索引</strong>
+            <strong class="pager-title">返回全部 {{ workIndexCards.length }} 个项目索引</strong>
           </a>
 
           <a
@@ -399,7 +410,7 @@ onBeforeUnmount(() => {
             class="glass-panel pager-card is-next"
             @click.prevent="navigateTo({ caseId: 'all', path: '/' })"
           >
-            <span class="mono pager-dir">完成全部 4 项查验 →</span>
+            <span class="mono pager-dir">完成全部 {{ workIndexCards.length }} 项查验 →</span>
             <strong class="pager-title">返回项目索引或下载完整简历</strong>
           </a>
         </div>
@@ -570,6 +581,18 @@ onBeforeUnmount(() => {
 
 .index-card.tone-emerald {
   border-color: rgba(34, 211, 168, 0.26);
+}
+
+.index-card.is-lead {
+  grid-column: 1 / -1;
+  border-color: rgba(240, 147, 92, 0.4);
+}
+
+.index-card.is-lead .index-desktop-thumb img {
+  aspect-ratio: 16 / 8.4;
+  object-fit: contain;
+  object-position: center top;
+  background: #070d1c;
 }
 
 .index-card-link {

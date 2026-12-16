@@ -4,8 +4,6 @@ import SiteNav from './components/SiteNav.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import HeroSection from './sections/HeroSection.vue'
 import ProjectGatewaySection from './sections/ProjectGatewaySection.vue'
-import EvolutionSection from './sections/EvolutionSection.vue'
-import AiEngineeringSection from './sections/AiEngineeringSection.vue'
 import CredentialsSection from './sections/CredentialsSection.vue'
 import ContactSection from './sections/ContactSection.vue'
 import type { LightboxItem } from './components/MediaLightbox.vue'
@@ -72,8 +70,6 @@ onBeforeUnmount(() => {
     <main id="main">
       <HeroSection @open-media="handleOpenMedia" />
       <ProjectGatewaySection @open-media="handleOpenMedia" />
-      <EvolutionSection />
-      <AiEngineeringSection @open-media="handleOpenMedia" />
       <CredentialsSection />
       <ContactSection />
     </main>

@@ -61,6 +61,7 @@ const QR_PRELOAD_IDLE_TIMEOUT_MS = 2500
 const QR_PRELOAD_TIMEOUT_MS = 1200
 
 export const PROJECT_LABELS: Record<ProjectId, string> = {
+  aichat: 'AIChat 多模型讨论',
   courier: '中邮通快递双端',
   analytics: '友谊时光 EBI 与微前端',
   lowcode: '企业级低代码引擎',

@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import ResumeLink from '../components/ResumeLink.vue'
 import type { LightboxItem } from '../components/MediaLightbox.vue'
-import { links } from '../data/links.ts'
 import { profile } from '../data/profile.ts'
 import { heroStageItems } from '../data/projects.ts'
 
@@ -56,7 +55,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
             <span class="eyebrow-dot" />
             <span>{{ profile.positioning }}</span>
           </span>
-          <span class="mono hero-exp-tag">{{ profile.experience }}</span>
+          <span class="mono hero-exp-tag">{{ profile.location }}</span>
         </div>
 
         <h1 class="hero-title">
@@ -65,17 +64,24 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
         </h1>
 
         <p class="hero-intro">{{ profile.intro }}</p>
-        <p class="hero-desc">{{ profile.description }}</p>
+
+        <!-- 3-Second Recruiter Decision Bar -->
+        <p class="decision-bar" aria-label="3 秒决策硬指标">
+          <span class="decision-dot" aria-hidden="true" />
+          <span>{{ profile.decisionBar }}</span>
+        </p>
 
         <div class="hero-cta-row">
-          <a :href="links.work" class="btn btn-primary hero-primary-cta">
-            <span>进入工程项目体验中心</span>
-            <AppIcon name="arrow-up-right" :size="16" />
-          </a>
-          <ResumeLink label="下载完整简历" variant="ghost" />
-          <a :href="links.github" target="_blank" rel="noopener noreferrer" class="btn btn-link">
-            <AppIcon name="github" :size="16" />
-            <span>GitHub</span>
+          <ResumeLink
+            mode="preview"
+            label="在线看简历"
+            variant="primary"
+            class="hero-primary-cta"
+          />
+          <ResumeLink mode="download" label="下载 PDF 简历" variant="portal" />
+          <a href="#aichat" class="btn btn-ghost">
+            <span>先看 AIChat</span>
+            <AppIcon name="arrow-right" :size="15" />
           </a>
         </div>
 
@@ -88,14 +94,14 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
         </div>
       </div>
 
-      <!-- Right Interactive Real Evidence Stage (4 balanced tabs) -->
-      <div class="hero-stage glass-panel" aria-label="四大企业工程项目快速预览台">
+      <!-- Right Interactive Real Evidence Stage -->
+      <div class="hero-stage glass-panel" aria-label="AIChat 与企业项目快速预览台">
         <div class="stage-top">
           <div class="stage-heading">
-            <span class="eyebrow">REAL EVIDENCE DECK · 4 ENTERPRISE CASES</span>
+            <span class="eyebrow">REAL EVIDENCE DECK · AICHAT FIRST</span>
             <span class="stage-provenance">{{ activeItem.provenance }}</span>
           </div>
-          <div class="stage-tabs" role="tablist" aria-label="切换四个真实业务项目预览">
+          <div class="stage-tabs" role="tablist" aria-label="切换 AIChat 与四个企业项目预览">
             <button
               v-for="item in heroStageItems"
               :key="item.id"
@@ -174,6 +180,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
                 :alt="activeItem.alt"
                 width="1320"
                 height="880"
+                fetchpriority="high"
                 decoding="async"
               />
               <span class="optical-zoom-hint">
@@ -197,13 +204,13 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
       </div>
     </div>
 
-    <!-- Compact 15s Recruiter Career Snapshot Bar -->
+    <!-- Compact Recruiter Career Snapshot Bar (Year-Stage Only) -->
     <div class="container">
-      <div class="career-ribbon" aria-label="7 年职业履历速览">
+      <div class="career-ribbon" aria-label="7 年工程交付阶段速览">
         <div class="career-ribbon-label">
           <span class="eyebrow">
             <span class="eyebrow-dot" />
-            <span>7 年履历速览</span>
+            <span>工程交付阶段</span>
           </span>
         </div>
         <div class="career-ribbon-items">
@@ -221,7 +228,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
           </a>
         </div>
         <a href="#credentials" class="btn btn-link btn-sm career-ribbon-more">
-          <span>完整履历与开源</span>
+          <span>工程履历与开源</span>
           <AppIcon name="arrow-right" :size="14" />
         </a>
       </div>
@@ -231,20 +238,20 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 <style scoped>
 .hero-section {
-  padding-top: clamp(32px, 4.5vw, 56px);
-  padding-bottom: clamp(32px, 4vw, 52px);
+  padding-top: clamp(28px, 4vw, 50px);
+  padding-bottom: clamp(28px, 3.6vw, 46px);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
-  gap: clamp(26px, 3.6vw, 48px);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.06fr);
+  gap: clamp(24px, 3.4vw, 44px);
   align-items: center;
 }
 
 .hero-copy {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .hero-eyebrow-row {
@@ -256,7 +263,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 .hero-exp-tag {
   font-size: 12px;
-  color: var(--ink-muted);
+  color: var(--emerald);
 }
 
 .hero-title {
@@ -268,13 +275,13 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 }
 
 .hero-title-line {
-  font-size: clamp(34px, 4.2vw, 54px);
+  font-size: clamp(34px, 4.2vw, 52px);
   line-height: 1.1;
   color: var(--ink-primary);
 }
 
 .hero-title-accent {
-  font-size: clamp(24px, 2.8vw, 36px);
+  font-size: clamp(24px, 2.7vw, 34px);
   line-height: 1.18;
   font-weight: 700;
   background: linear-gradient(96deg, #cceeff 0%, #5ceeff 50%, #92a6ff 100%);
@@ -285,41 +292,60 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 .hero-intro {
   margin: 0;
-  font-size: clamp(15.5px, 1.45vw, 17.5px);
+  font-size: clamp(15px, 1.4vw, 17px);
   font-weight: 500;
   color: #dce8ff;
-  line-height: 1.52;
+  line-height: 1.5;
 }
 
-.hero-desc {
+/* 3-Second Recruiter Decision Bar */
+.decision-bar {
   margin: 0;
-  font-size: 14px;
-  color: var(--ink-secondary);
-  max-width: 54ch;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(56, 232, 255, 0.28);
+  background: linear-gradient(135deg, rgba(56, 232, 255, 0.09), rgba(11, 19, 38, 0.84));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #e4f7ff;
+}
+
+.decision-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+  flex-shrink: 0;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   padding-top: 2px;
 }
 
 .hero-primary-cta {
-  padding: 13px 22px;
+  padding: 12px 22px;
   font-size: 14.5px;
 }
 
 .hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-top: 8px;
+  gap: 10px;
+  padding-top: 4px;
 }
 
 .fact-tile {
-  padding: 13px 14px;
+  padding: 12px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-subtle);
   background: rgba(9, 16, 33, 0.72);
@@ -330,7 +356,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 .fact-value {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--cyan);
   letter-spacing: -0.02em;
@@ -379,7 +405,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 .stage-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   padding: 4px;
   border-radius: var(--radius-sm);
@@ -417,7 +443,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 }
 
 .stage-viewport {
-  min-height: 300px;
+  min-height: 290px;
   display: grid;
   align-items: center;
 }
@@ -447,7 +473,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 }
 
 .single-showcase img {
-  max-height: 320px;
+  max-height: 310px;
   width: 100%;
   object-fit: cover;
   object-position: top center;
@@ -490,7 +516,7 @@ function openStageLightbox(event: MouseEvent, startSecondary = false) {
 
 /* Compact Career Snapshot Ribbon */
 .career-ribbon {
-  margin-top: clamp(24px, 3.2vw, 36px);
+  margin-top: clamp(20px, 2.8vw, 32px);
   padding: 12px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-subtle);

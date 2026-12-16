@@ -18,10 +18,11 @@ const menuOpen = ref(false)
 
 const tabs: { id: WorkCaseId; label: string; path: string }[] = [
   { id: 'all', label: '项目索引', path: '/' },
-  { id: 'courier', label: '01 中邮通', path: '/projects/courier/' },
-  { id: 'analytics', label: '02 友谊时光', path: '/projects/analytics/' },
-  { id: 'lowcode', label: '03 低代码引擎', path: '/projects/lowcode/' },
-  { id: 'liveshop', label: '04 LiveShop', path: '/projects/liveshop/' },
+  { id: 'aichat', label: '01 AIChat', path: '/projects/aichat/' },
+  { id: 'courier', label: '02 中邮通', path: '/projects/courier/' },
+  { id: 'analytics', label: '03 友谊时光', path: '/projects/analytics/' },
+  { id: 'lowcode', label: '04 低代码', path: '/projects/lowcode/' },
+  { id: 'liveshop', label: '05 LiveShop', path: '/projects/liveshop/' },
 ]
 
 function selectTab(tab: { id: WorkCaseId; path: string }) {
@@ -261,7 +262,7 @@ function selectTab(tab: { id: WorkCaseId; path: string }) {
   gap: 10px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .work-tabs {
     display: none;
   }

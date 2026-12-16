@@ -12,6 +12,7 @@ export const WELCOME_FALLBACK_MS = 2500
 export const PREVIEW_QUERY = 'visitor-preview'
 
 export const PROJECT_WHITELIST = [
+  'aichat',
   'courier',
   'analytics',
   'lowcode',
@@ -271,6 +272,7 @@ export function resolveMainProjectId(hash: string): ProjectId | undefined {
 
 export function resolveWorkProjectId(path: string): ProjectId | undefined {
   const clean = sanitizeVisitorPath(path)
+  if (clean.startsWith('/projects/aichat')) return 'aichat'
   if (clean.startsWith('/projects/courier')) return 'courier'
   if (clean.startsWith('/projects/analytics')) return 'analytics'
   if (clean.startsWith('/projects/lowcode')) return 'lowcode'
