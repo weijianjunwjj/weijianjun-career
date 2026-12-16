@@ -1,8 +1,9 @@
 import { publicAsset } from '../utils/publicAsset.ts'
 import { links } from './links.ts'
+import { RECRUITER_CONFIG, type MetricSlot } from './siteConfig.ts'
 
 export interface HeroStageItem {
-  id: 'courier' | 'analytics' | 'lowcode' | 'liveshop'
+  id: 'aichat' | 'analytics' | 'courier' | 'lowcode' | 'liveshop'
   tabLabel: string
   badge: string
   desktopLabel?: string
@@ -31,15 +32,16 @@ export interface GatewayAppPreview {
 }
 
 export interface GatewayProject {
-  id: 'courier' | 'analytics' | 'lowcode' | 'liveshop'
+  id: 'analytics' | 'courier' | 'lowcode' | 'liveshop'
   number: string
-  tier: '核心业务' | '架构治理' | '平台工程' | '跨端电商'
+  tier: '企业级前端架构' | '核心业务' | '平台工程' | '跨端电商'
   company: string
   period: string
   title: string
   summary: string
   keyProof: string
   metricsOrDecision: string[]
+  extraMetrics?: MetricSlot[]
   stack: string[]
   primaryImage: string
   primaryThumb?: string
@@ -56,8 +58,38 @@ export interface GatewayProject {
 
 export const heroStageItems: HeroStageItem[] = [
   {
+    id: 'aichat',
+    tabLabel: '01 AIChat',
+    badge: 'AI 应用 · 多模型讨论',
+    title: 'AIChat · 多模型讨论与可撤回的长期记忆',
+    subtitle: '独立思考 → 互相检验 → 综合时留下分歧 · 记忆外发只对本轮有效',
+    provenance: '本机真实运行截图',
+    image: publicAsset('projects/aichat/sources.webp'),
+    thumb: publicAsset('projects/aichat/sources-1440.webp'),
+    layout: 'desktop',
+    alt: 'AIChat 回答「我是谁」，右侧来源栏列出已审核长期记忆的文件与行号，并提供停用和纠正',
+    highlight: '需求上不把分歧抹平，界面按光路区分人与模型，工程上把授权和引用拆开。',
+    actionLabel: '查看 AIChat 架构与高清截图',
+    actionHref: links.workAichat,
+  },
+  {
+    id: 'analytics',
+    tabLabel: '02 友谊时光',
+    badge: '上市公司 · 微前端数据平台',
+    title: '友谊时光 · EBI 行为分析与 SDK 监控平台',
+    subtitle: '不推倒重写 · 字段 Schema 化 + adapter/mapper/resolver · 构建 300s → 30s',
+    provenance: '脱敏功能复现（SQLite 固定样本）',
+    image: publicAsset('evidence/portfolio/sdk-monitor.webp'),
+    thumb: publicAsset('evidence/portfolio/sdk-monitor-720.webp'),
+    layout: 'desktop',
+    alt: '友谊时光 EBI / CRM 脱敏复现界面，展示多地区 SDK 实时异常事件监控图表与下钻导航',
+    highlight: '根治 Vue 2.6 RefImpl 失活并开源 3 个 npm 包；统一 Webpack 5 缓存构建提效 10 倍。',
+    actionLabel: '查看 EBI 复现与治理决策',
+    actionHref: links.workAnalytics,
+  },
+  {
     id: 'courier',
-    tabLabel: '01 中邮通',
+    tabLabel: '03 中邮通',
     badge: '核心业务 · 双端证据',
     desktopLabel: '逍遥邮管理后台 · Vue 3 / Naive UI',
     secondaryTitle: '逍遥邮微信小程序 · 移动端真机视图',
@@ -74,23 +106,8 @@ export const heroStageItems: HeroStageItem[] = [
     actionHref: links.workCourier,
   },
   {
-    id: 'analytics',
-    tabLabel: '02 友谊时光',
-    badge: '架构治理 · 微前端数据平台',
-    title: '友谊时光 · EBI 行为分析与 SDK 监控',
-    subtitle: 'Vue 2.6 页面级 Store 治边界 + Webpack 5 缓存 300s → 30s',
-    provenance: '脱敏功能复现（SQLite 固定样本）',
-    image: publicAsset('evidence/portfolio/sdk-monitor.webp'),
-    thumb: publicAsset('evidence/portfolio/sdk-monitor-720.webp'),
-    layout: 'desktop',
-    alt: '友谊时光 EBI / CRM 脱敏复现界面，展示多地区 SDK 实时异常事件监控图表与下钻导航',
-    highlight: '根治 Vue 2.6 RefImpl 失活并抽象 3 个 npm 开源包；统一 Webpack 5 提效 10 倍。',
-    actionLabel: '查看 EBI 复现与治理决策',
-    actionHref: links.workAnalytics,
-  },
-  {
     id: 'lowcode',
-    tabLabel: '03 低代码',
+    tabLabel: '04 低代码',
     badge: '平台工程 · 可交互沙盒',
     title: '企业级低代码平台 · 物料与数据层',
     subtitle: '4 类图表统一数据层 + O(n) 多维透视 + 字段权限与 CRUD 轮询',
@@ -105,7 +122,7 @@ export const heroStageItems: HeroStageItem[] = [
   },
   {
     id: 'liveshop',
-    tabLabel: '04 LiveShop',
+    tabLabel: '05 LiveShop',
     badge: '跨端电商 · App 与后台',
     desktopLabel: 'LiveShop 运营后台 · Vue 3 / Naive UI',
     secondaryTitle: 'LiveShop uni-app 客户端 · 首页发现流（H5 Mock）',
@@ -127,11 +144,39 @@ export const heroStageItems: HeroStageItem[] = [
 
 export const gatewayProjects: GatewayProject[] = [
   {
+    id: 'analytics',
+    number: '02',
+    tier: '企业级前端架构',
+    company: '友谊时光科技股份有限公司',
+    period: '2025 — 2026',
+    title: '游戏行为分析与异常监控平台（友谊时光 EBI / CRM）',
+    summary:
+      '在高状态密度 Vue 2.6 + single-spa 微前端平台坚持「不推倒重写」的渐进治理：通过字段 Schema 化与 adapter / mapper / resolver 分层承接单用户 7 模块查询、SDK 异常监控下钻与 CRM 规则校验，并攻克状态失活与构建瓶颈。',
+    keyProof: '3 组脱敏业务复现视图 · 构建提效 300s→30s 排查记录 · 3 个已发布 npm 开源包',
+    metricsOrDecision: [
+      '渐进式架构治理：不推倒重写老系统，落地字段 Schema 化与 adapter / mapper / resolver 数据边界，收敛高状态密度页面耦合',
+      '定位 Vue 2.6 + composition-api 切回前台 RefImpl 失活，改以 Options API 页面级 Store 治理并抽象为 3 个 npm 开源包',
+      '排查微前端子包显式 webpack@4 导致的缓存失效与 Jenkins OOM，resolutions 统一 Webpack 5 持久化缓存，二次构建 300s → 30s',
+    ],
+    extraMetrics: RECRUITER_CONFIG.analyticsExtraMetrics,
+    stack: ['Vue 2.6', 'single-spa', 'Webpack 5', 'Schema / adapter-mapper-resolver', 'ECharts / VXE Table'],
+    primaryImage: publicAsset('evidence/portfolio/sdk-monitor.webp'),
+    primaryThumb: publicAsset('evidence/portfolio/sdk-monitor-720.webp'),
+    primaryAlt: '友谊时光 EBI / CRM 实时异常事件监控脱敏复现截图',
+    secondaryImage: publicAsset('evidence/portfolio/ebi-user-query.webp'),
+    secondaryThumb: publicAsset('evidence/portfolio/ebi-user-query-720.webp'),
+    secondaryAlt: '友谊时光单用户行为查询 7 模块独立局部状态脱敏复现截图',
+    provenance: '脱敏功能复现（SQLite 固定模拟样本，非生产数据）',
+    workHref: links.workAnalytics,
+    ctaLabel: '查看 EBI 复现与架构决策',
+    subLinks: [{ label: '关联 3 个 npm 开源包', href: '#open-source' }],
+  },
+  {
     id: 'courier',
-    number: '01',
+    number: '05',
     tier: '核心业务',
-    company: '递吾件融网络科技有限公司',
-    period: '2023.08 — 2025.05',
+    company: '南京递吾件融网络科技有限公司',
+    period: '2023 — 2025',
     title: '中邮通快递体系 · 逍遥邮小程序与运营后台',
     summary:
       '独立主导快递履约双端前端：C 端/站长端微信原生小程序完成扫码寄件与微信支付分「先寄后付」，Vue 3 后台承载订单检索、出账统计与双账单对账。',
@@ -156,37 +201,11 @@ export const gatewayProjects: GatewayProject[] = [
     ],
   },
   {
-    id: 'analytics',
-    number: '02',
-    tier: '架构治理',
-    company: '友谊时光科技股份有限公司',
-    period: '2025.08 — 2026.05',
-    title: '友谊时光 · EBI 游戏行为分析与 SDK 异常监控平台',
-    summary:
-      '在高状态密度 Vue 2.6 + single-spa 微前端平台负责单用户 7 模块行为查询、异常监控下钻与 CRM 规则配置，以零推倒的渐进治理攻克状态失活与构建瓶颈。',
-    keyProof: '3 组脱敏业务复现视图 · 构建提效排查记录 · 3 个已发布 npm 开源包',
-    metricsOrDecision: [
-      '定位 Vue 2.6 + composition-api 切回前台 RefImpl 失活，以 Options API 页面级 Store 治理并开源',
-      '排查子包 webpack@4 导致缓存失效与 Jenkins OOM，resolutions 统一 Webpack 5 提效 300s → 30s',
-    ],
-    stack: ['Vue 2.6', 'single-spa', 'Webpack 5', 'ECharts / VXE Table'],
-    primaryImage: publicAsset('evidence/portfolio/sdk-monitor.webp'),
-    primaryThumb: publicAsset('evidence/portfolio/sdk-monitor-720.webp'),
-    primaryAlt: '友谊时光 EBI / CRM 实时异常事件监控脱敏复现截图',
-    secondaryImage: publicAsset('evidence/portfolio/ebi-user-query.webp'),
-    secondaryThumb: publicAsset('evidence/portfolio/ebi-user-query-720.webp'),
-    secondaryAlt: '友谊时光单用户行为查询 7 模块独立局部状态脱敏复现截图',
-    provenance: '脱敏功能复现（SQLite 固定模拟样本，非生产数据）',
-    workHref: links.workAnalytics,
-    ctaLabel: '查看 EBI 复现与架构决策',
-    subLinks: [{ label: '关联 3 个 npm 开源包', href: '#credentials' }],
-  },
-  {
     id: 'lowcode',
-    number: '03',
+    number: '06',
     tier: '平台工程',
     company: '企业级低代码平台（脱敏展示）',
-    period: 'Vue 3 低代码引擎组件库',
+    period: '2023 — 2025',
     title: '企业级低代码平台 · 物料协议、图表数据层与渲染权限',
     summary:
       '在团队既有设计器与物料三件套协议之上，聚焦图表统一数据源与多维透视、CRUD 异步导入轮询及审批流字段级权限透传。',
@@ -206,10 +225,10 @@ export const gatewayProjects: GatewayProject[] = [
   },
   {
     id: 'liveshop',
-    number: '04',
+    number: '07',
     tier: '跨端电商',
-    company: '递吾件融网络科技有限公司',
-    period: '2023.08 — 2025.05',
+    company: '南京递吾件融网络科技有限公司',
+    period: '2023 — 2025',
     title: 'LiveShop 海外社交电商 App 与运营管理后台',
     summary:
       '负责 uni-app（Vue 3 + TS）海外社区/商城/五态订单主流程与海外第三方登录、支付桥接；协同完成 Vue 3 运营后台动态路由与接口契约核验。',
@@ -261,14 +280,111 @@ export const gatewayProjects: GatewayProject[] = [
   },
 ]
 
+const defaultNovaPreview = publicAsset('projects/nova-wing/demo-preview.mp4')
+
+export interface AiChatShot {
+  id: string
+  label: string
+  title: string
+  text: string
+  image: string
+  width: number
+  height: number
+  alt: string
+}
+
+export const aiChat = {
+  id: 'aichat',
+  number: '01',
+  category: '01 · AI 应用',
+  period: '2026',
+  role: '独立产品 · 需求、界面与工程',
+  title: 'AIChat',
+  fullName: 'AIChat · 多模型讨论与可撤回的长期记忆',
+  quote: '结论可以综合，分歧必须留下。',
+  headline: '不同模型先各自想完，再互相检验；没谈拢的地方不抹平。',
+  description:
+    '独立完成的 AI 对话应用。需求上拒绝把多个模型收成一份看起来一致的答案；界面遵循「光路」，暖色只属于人，白光只留给综合结论；工程上把回合、记忆引用和本轮授权拆开，来源能回到文件与行号，也能停用或纠正。',
+  pillars: [
+    {
+      kicker: '需求把控',
+      text: '先独立思考，再互相检验。综合时保留还没谈拢的分歧。私人记忆默认不外发，命中后按模型勾选，且只对本轮有效。',
+    },
+    {
+      kicker: '审美',
+      text: '黑蓝纵深，先读结论。过程、来源和未决分歧按需展开。只呈现真实发生的步骤，没有来源就写没有来源。',
+    },
+    {
+      kicker: '工程',
+      text: 'React 工作台与 NestJS API 分开。引用带回文件和行号；授权记在本轮，由服务端复核。分歧只摘录原文里写明的改口。',
+    },
+  ],
+  shots: [
+    {
+      id: 'desk',
+      label: '对话工作台',
+      title: '空状态也是完整产品。',
+      text: '模型、长期记忆和发送收在同一条输入上。不靠占位插画撑场面。',
+      image: publicAsset('projects/aichat/desk.webp'),
+      width: 2000,
+      height: 991,
+      alt: 'AIChat 新对话空状态，中央是今天想聊点什么，输入栏可以选择 Grok 并发送',
+    },
+    {
+      id: 'grant',
+      label: '本轮记忆授权',
+      title: '私人资料先停下，再决定发给谁。',
+      text: '简历、职业经历和其他记忆分开计数。未勾选的模型不接收，也不会写成长期授权。',
+      image: publicAsset('projects/aichat/grant.webp'),
+      width: 2000,
+      height: 994,
+      alt: 'AIChat 记忆授权弹窗，列出个人简历、职业经历和其他记忆的条数，并提供允许、不授权和取消',
+    },
+    {
+      id: 'sources',
+      label: '来源可核对',
+      title: '回答写明依据，档案里没有的不编。',
+      text: '右侧给出文件、行号，可以停用或纠正。姓名、职位和近况如果档案里没有，就直接说没有。',
+      image: publicAsset('projects/aichat/sources.webp'),
+      width: 2000,
+      height: 981,
+      alt: 'AIChat 用已审核长期资料回答我是谁，右侧来源栏展示个人偏好和背景事实的文件行号',
+    },
+    {
+      id: 'minds',
+      label: '独立思考',
+      title: '先各自判断，再进入互相检验。',
+      text: '这一轮没有用到记忆或网络时，界面写明判断只来自模型自身。',
+      image: publicAsset('projects/aichat/minds.webp'),
+      width: 2000,
+      height: 982,
+      alt: 'AIChat 中 Grok 与 DeepSeek 对同一问题各自给出判断，右侧展开独立思考原文',
+    },
+    {
+      id: 'synthesis',
+      label: '综合留分歧',
+      title: '综合结论旁边，仍然列出没谈拢的地方。',
+      text: '策略、反对理由和下一步放在一起。还剩哪些分歧单独保留，不收成一个看起来统一的答案。',
+      image: publicAsset('projects/aichat/synthesis.webp'),
+      width: 2000,
+      height: 984,
+      alt: 'AIChat 综合结论页，正文给出判断，右侧列出 Grok 与 DeepSeek 仍然保留的分歧',
+    },
+  ] satisfies AiChatShot[],
+  stack: ['React 19', 'TypeScript', 'NestJS', 'SQLite', '多模型回合', '本轮记忆授权'],
+  workHref: links.workAichat,
+  ctaLabel: '查看架构与高清截图',
+}
+
 export const novaWing = {
   id: 'novawing',
-  number: '01',
+  number: '03',
   title: 'NovaWing',
   fullName: 'NovaWing Development Guardian',
-  category: 'Agent 工程化 · 独立架构与实现',
-  period: '2026.07 — 至今',
+  category: '03 · AI Agent 工程化',
+  period: '2026',
   role: '独立研发 · 架构边界、协议设计与验收',
+  quote: '代码可以生成，交付需要判断。',
   headline: 'AI 不应该自己给自己的作业打满分。',
   description:
     '基于 Claude Code、Codex 等 Agent Runtime 二次工程化建设，将复杂前端的状态机与边界治理迁移至 AI Coding：实现执行、独立验证、人工审批门与断点恢复的职责解耦。',
@@ -276,6 +392,26 @@ export const novaWing = {
     '同一个执行 Agent 同时写代码、跑自测并宣布通过，结果并不可信。执行权、验证权与决策权必须分离。',
   solution:
     'Brain / Reviewer 通过结构化协议驱动 Executor，将独立验证失败、人工审批（HUMAN_REQUIRED）与基础设施故障 checkpoint 显式写入审计轨迹。',
+  quickComparison: [
+    {
+      step: '①',
+      tag: 'EXECUTE',
+      title: 'Executor 自称完成',
+      detail: '执行 Agent 在受限作用域内生成变更并提交完成声称，但执行者自述不被直接采信为验收结论。',
+    },
+    {
+      step: '②',
+      tag: 'VERIFY & REVIEW',
+      title: 'Reviewer 独立验证拦截真实缺陷',
+      detail: '脱离执行者独立运行类型检查、构建与测试；验证失败与 Final Review 拦截证据完整落盘，不被静默覆盖。',
+    },
+    {
+      step: '③',
+      tag: 'CHECKPOINT',
+      title: 'Checkpoint 恢复并闭环交付',
+      detail: '高风险动作进入 HUMAN_REQUIRED 人工审批门，传输或环境中断保留 checkpoint，恢复后继续验收闭环交付。',
+    },
+  ],
   flow: [
     {
       id: 'execute',
@@ -350,16 +486,18 @@ export const novaWing = {
     },
   ],
   demo: {
-    src: publicAsset('projects/nova-wing/demo-preview.mp4'),
+    src: RECRUITER_CONFIG.novaWingPreview60sUrl || defaultNovaPreview,
+    hasCustom60sPreview: Boolean(RECRUITER_CONFIG.novaWingPreview60sUrl),
     fullSrc: publicAsset('projects/nova-wing/demo.mp4'),
     poster: publicAsset('projects/nova-wing/demo-poster.webp'),
-    description: '75 秒 720p 精华预览 · 按需加载，默认不消耗首屏带宽',
-    duration: '1:15',
+    description: RECRUITER_CONFIG.novaWingPreview60sUrl
+      ? '60 秒核心精剪预览 · 按需加载，默认不消耗首屏带宽'
+      : '75 秒 720p 精华预览（可在 siteConfig.ts 替换为 60 秒精剪链接）· 按需加载',
+    duration: RECRUITER_CONFIG.novaWingPreview60sUrl ? '1:00' : '1:15',
     originalDuration: '13:01',
-    fullDescription: '真实原始录屏 · NovaWing 完整运行过程（按需加载）',
-    switchFullLabel: '切换 13 分钟完整原始录屏',
-    switchPreviewLabel: '切回 75 秒精华预览',
-    // 后续可替换为 B 站播放页；空字符串表示暂未接入。
+    fullDescription: '真实原始录屏 · NovaWing 13 分钟完整审计录像（按需加载）',
+    switchFullLabel: '查看 13 分钟完整审计录像',
+    switchPreviewLabel: '切回精华速览',
     bilibiliUrl: '',
   },
   links: {
@@ -372,7 +510,23 @@ export const novaWing = {
 
 export const aiCompanions = [
   {
+    id: 'offerflow',
+    number: '04',
+    badge: '04 · 全栈 AI 产品 · 源码公开',
+    title: 'OfferFlow · AI 求职决策台',
+    summary:
+      '独立闭环的全栈 AI 产品：把岗位、公司、投递流程与面试策略建模为结构化业务实体，LLM 经 SSE 流式分析后由人工确认入库，支持持续对比而非一次性聊天框。',
+    decisions: [
+      '完整处理 SSE 流式输出、连接中断、主动取消与结构化业务字段映射',
+      '实战消费自研 npm 包 vue-page-store 与 vue-page-runtime，验证跨项目复用边界',
+    ],
+    stack: ['Vue 3 / TS', 'Node.js / Fastify', 'Prisma / SQLite', 'LLM / SSE'],
+    href: links.offerFlowRepo,
+    actionLabel: '查看公开源码',
+  },
+  {
     id: 'ai-enterprise-fix',
+    number: 'AI',
     badge: '企业 AI 生产排障 · 流式协议治理',
     title: '企业 AI 对话应用流式协议修复与状态兜底',
     summary:
@@ -384,19 +538,5 @@ export const aiCompanions = [
     stack: ['LLM Streaming', 'Vue 3', 'axios Progress', 'SSE 解析'],
     href: undefined,
     actionLabel: undefined,
-  },
-  {
-    id: 'offerflow',
-    badge: '全栈 AI 应用 · 独立闭环',
-    title: 'OfferFlow · AI 求职决策台',
-    summary:
-      '把岗位、公司、投递流程与面试策略建模为结构化业务实体，LLM 经 SSE 流式分析后由人工确认入库，支持持续对比而非一次性聊天框。',
-    decisions: [
-      '完整处理 SSE 流式输出、连接中断、主动取消与结构化业务字段映射',
-      '实战消费自研 npm 包 vue-page-store 与 vue-page-runtime，验证跨项目复用边界',
-    ],
-    stack: ['Vue 3 / TS', 'Node.js / Fastify', 'Prisma / SQLite', 'LLM / SSE'],
-    href: links.offerFlowRepo,
-    actionLabel: '查看 GitHub 源码',
   },
 ]

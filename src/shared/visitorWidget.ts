@@ -57,6 +57,7 @@ const STYLE_ID = 'wjj-visitor-widget-style'
 const COPY_RESET_MS = 2000
 
 export const PROJECT_LABELS: Record<ProjectId, string> = {
+  aichat: 'AIChat 多模型讨论',
   courier: '中邮通快递双端',
   analytics: '友谊时光 EBI 与微前端',
   lowcode: '企业级低代码引擎',

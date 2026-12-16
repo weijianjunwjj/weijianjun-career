@@ -9,6 +9,7 @@ export const links = {
   workAnalytics: workUrl('projects/analytics/'),
   workLowcode: workUrl('projects/lowcode/'),
   workLiveshop: workUrl('projects/liveshop/'),
+  workAichat: workUrl('projects/aichat/'),
   github: 'https://github.com/weijianjunwjj',
   repositories: 'https://github.com/weijianjunwjj?tab=repositories',
   novaRepo: 'https://github.com/weijianjunwjj/nova-wing',
@@ -21,8 +22,8 @@ export const links = {
 }
 
 export const navigation = [
-  { label: '代表项目', accessibleLabel: '跳转到四大真实企业项目证据', href: '#projects' },
-  { label: '核心能力', accessibleLabel: '跳转到前端核心与 AI 工程能力矩阵', href: '#capabilities' },
-  { label: 'AI 工程化', accessibleLabel: '跳转到 AI 工程化加持案例', href: '#ai-engineering' },
-  { label: '履历与开源', accessibleLabel: '跳转到工作经历、教育背景与开源沉淀', href: '#credentials' },
+  { label: '代表作品', accessibleLabel: '跳转到企业级架构与 AI 工程代表作品', href: '#projects' },
+  { label: '工程履历', accessibleLabel: '跳转到工程履历与能力演化', href: '#credentials' },
+  { label: '开源与文章', accessibleLabel: '跳转到 npm 开源包与掘金技术专栏', href: '#open-source' },
+  { label: '联系我', accessibleLabel: '跳转到微信与邮箱约面联系方式', href: '#contact' },
 ]

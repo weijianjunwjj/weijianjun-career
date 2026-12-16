@@ -12,6 +12,7 @@ const shortCommit = buildCommit.length > 10 ? buildCommit.slice(0, 7) : buildCom
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="footer-name">{{ profile.name }} · {{ profile.positioning }}</span>
+        <span class="footer-motto">{{ profile.statement }}</span>
         <span class="mono footer-meta" :data-build-sha="buildCommit">
           weijianjun.me · build {{ shortCommit }}
         </span>
@@ -57,6 +58,11 @@ const shortCommit = buildCommit.length > 10 ? buildCommit.slice(0, 7) : buildCom
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-primary);
+}
+
+.footer-motto {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
 }
 
 .footer-meta {

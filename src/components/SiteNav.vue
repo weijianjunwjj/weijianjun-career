@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AppIcon from './AppIcon.vue'
 import ResumeLink from './ResumeLink.vue'
-import { links, navigation } from '../data/links.ts'
+import { navigation } from '../data/links.ts'
 import { profile } from '../data/profile.ts'
 
 const menuOpen = ref(false)
@@ -63,11 +63,10 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="nav-actions">
-        <a :href="links.work" class="btn btn-portal btn-sm nav-work-cta">
-          <span>工程项目体验中心</span>
-          <AppIcon name="arrow-up-right" :size="14" />
+        <ResumeLink class="nav-resume-cta" label="简历" mode="preview" variant="portal" compact />
+        <a href="#contact" class="btn btn-ghost btn-sm nav-contact-desktop">
+          <span>约面联系</span>
         </a>
-        <ResumeLink class="nav-resume-desktop" label="下载简历" variant="ghost" compact />
         <button
           type="button"
           class="nav-menu-btn"
@@ -97,11 +96,8 @@ onBeforeUnmount(() => {
           </a>
         </div>
         <div class="drawer-actions">
-          <a :href="links.work" class="btn btn-primary" @click="closeMenu">
-            <span>进入工程项目体验中心</span>
-            <AppIcon name="arrow-up-right" :size="15" />
-          </a>
-          <ResumeLink label="下载完整简历 (PDF)" variant="ghost" />
+          <ResumeLink label="在线看简历" mode="preview" variant="primary" />
+          <ResumeLink label="下载 PDF 简历" mode="download" variant="ghost" />
         </div>
       </div>
     </div>
@@ -262,12 +258,12 @@ onBeforeUnmount(() => {
     display: none;
   }
 
-  .nav-resume-desktop {
+  .nav-contact-desktop {
     display: none;
   }
 
-  .nav-work-cta {
-    padding: 8px 11px;
+  .nav-resume-cta {
+    padding: 8px 12px;
     font-size: 12.5px;
   }
 }

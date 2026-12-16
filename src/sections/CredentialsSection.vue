@@ -11,95 +11,112 @@ import { links } from '../data/links.ts'
       <header class="section-header" data-reveal>
         <span class="eyebrow">
           <span class="eyebrow-dot" />
-          <span>VERIFIED CREDENTIALS &amp; OPEN SOURCE</span>
+          <span>ENGINEERING TIMELINE &amp; CAPABILITY EVOLUTION</span>
         </span>
-        <h2 class="section-title">职业经历、教育背景与工程开源沉淀</h2>
+        <h2 class="section-title">工程履历与能力演化</h2>
         <p class="section-lead">
-          所有履历时间线、职责描述与教育信息均与投递简历完全一致；开源包与掘金专栏均由真实企业痛点抽象而来。
+          按年份阶段呈现 7 年商业交付与架构能力演化，每个阶段直连对应代表作品或开源仓库；精确到月雇佣记录保留在完整 PDF 简历中。
         </p>
       </header>
 
-      <div class="credentials-grid">
-        <!-- Left: Experience & Education -->
-        <div class="experience-column" data-reveal>
-          <div class="timeline-list">
-            <article v-for="job in experience" :key="job.company" class="glass-panel job-card">
-              <div class="job-top">
-                <div>
-                  <h3 class="job-company">{{ job.company }}</h3>
-                  <p class="job-meta">{{ job.role }} · {{ job.department }}</p>
-                </div>
-                <span class="mono job-period">{{ job.period }}</span>
+      <!-- Merged Timeline & Capability Evolution -->
+      <div class="credentials-grid" data-reveal>
+        <div class="timeline-list">
+          <article v-for="job in experience" :key="job.period" class="glass-panel job-card">
+            <div class="job-top">
+              <div class="job-heading">
+                <span class="badge badge-cyan mono job-stage-badge">
+                  {{ job.period }}｜{{ job.stageLabel }}
+                </span>
+                <h3 class="job-company">
+                  代表交付：{{ job.company }} · {{ job.department }}
+                </h3>
               </div>
+              <span class="mono job-role">{{ job.role }}</span>
+            </div>
 
-              <ul class="job-highlights">
-                <li v-for="line in job.highlights" :key="line">{{ line }}</li>
-              </ul>
+            <ul class="job-highlights">
+              <li v-for="line in job.highlights" :key="line">{{ line }}</li>
+            </ul>
 
+            <div class="job-footer">
               <div class="tag-row">
                 <span v-for="tech in job.stack" :key="tech" class="tech-chip">{{ tech }}</span>
               </div>
-            </article>
-          </div>
 
-          <div class="glass-panel edu-card">
-            <div class="edu-header">
-              <span class="eyebrow">EDUCATION</span>
-              <span class="edu-lang">{{ languageSkill }}</span>
-            </div>
-            <div class="edu-list">
-              <div v-for="edu in education" :key="edu.school" class="edu-row">
-                <div>
-                  <p class="edu-school">{{ edu.school }}</p>
-                  <p class="edu-detail">{{ edu.major }} · {{ edu.degree }}</p>
-                </div>
-                <span class="mono edu-period">{{ edu.period }}</span>
+              <div v-if="job.relatedLinks.length" class="job-links">
+                <a
+                  v-for="rel in job.relatedLinks"
+                  :key="rel.href"
+                  :href="rel.href"
+                  :target="rel.external ? '_blank' : undefined"
+                  :rel="rel.external ? 'noopener noreferrer' : undefined"
+                  class="btn btn-link btn-sm"
+                >
+                  <span>{{ rel.label }}</span>
+                  <AppIcon name="arrow-up-right" :size="13" />
+                </a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
 
-        <!-- Right: Open Source & Writing -->
-        <aside class="assets-column" data-reveal>
-          <div class="glass-panel assets-panel">
-            <div class="assets-head">
-              <div>
-                <span class="eyebrow">OPEN SOURCE &amp; WRITING</span>
-                <h3 class="assets-title">npm 开源工程资产与专栏</h3>
-              </div>
-              <a
-                :href="links.repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-link btn-sm"
-              >
-                <span>全部仓库</span>
-                <AppIcon name="arrow-up-right" :size="13" />
-              </a>
+        <!-- Open Source & Articles (Placed BEFORE Education) -->
+        <section id="open-source" class="glass-panel assets-panel" aria-label="开源与文章">
+          <div class="assets-head">
+            <div>
+              <span class="eyebrow">OPEN SOURCE &amp; ARTICLES</span>
+              <h3 class="assets-title">开源资产与技术专栏</h3>
             </div>
+            <a
+              :href="links.repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-link btn-sm"
+            >
+              <span>全部 GitHub 仓库</span>
+              <AppIcon name="arrow-up-right" :size="13" />
+            </a>
+          </div>
 
-            <div class="pub-list">
-              <a
-                v-for="item in [...openSource, ...articles]"
-                :key="item.title"
-                :href="item.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="pub-item"
-              >
-                <div class="pub-top">
-                  <span class="pub-title mono">{{ item.title }}</span>
-                  <span class="badge">{{ item.type }}</span>
-                </div>
-                <p class="pub-summary">{{ item.summary }}</p>
-                <span class="pub-action">
-                  <span>{{ item.source }} · {{ item.action }}</span>
-                  <AppIcon name="arrow-up-right" :size="13" />
-                </span>
-              </a>
+          <div class="pub-grid">
+            <a
+              v-for="item in [...openSource, ...articles]"
+              :key="item.title"
+              :href="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pub-item"
+            >
+              <div class="pub-top">
+                <span class="pub-title mono">{{ item.title }}</span>
+                <span class="badge">{{ item.type }}</span>
+              </div>
+              <p class="pub-summary">{{ item.summary }}</p>
+              <span class="pub-action">
+                <span>{{ item.source }} · {{ item.action }}</span>
+                <AppIcon name="arrow-up-right" :size="13" />
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Education (De-emphasized, placed AFTER Open Source & Articles) -->
+        <section id="education" class="edu-card" aria-label="教育背景">
+          <div class="edu-header">
+            <span class="eyebrow">EDUCATION · 教育背景</span>
+            <span class="edu-lang">{{ languageSkill }}</span>
+          </div>
+          <div class="edu-list">
+            <div v-for="edu in education" :key="edu.school" class="edu-row">
+              <p class="edu-line">
+                <strong class="edu-school">{{ edu.school }}</strong>
+                <span class="edu-sep">·</span>
+                <span class="edu-detail">{{ edu.major }}（{{ edu.degree }}，{{ edu.period }}）</span>
+              </p>
             </div>
           </div>
-        </aside>
+        </section>
       </div>
     </div>
   </section>
@@ -108,14 +125,7 @@ import { links } from '../data/links.ts'
 <style scoped>
 .credentials-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: 20px;
-  align-items: start;
-}
-
-.experience-column {
-  display: grid;
-  gap: 16px;
 }
 
 .timeline-list {
@@ -124,9 +134,9 @@ import { links } from '../data/links.ts'
 }
 
 .job-card {
-  padding: 22px;
+  padding: clamp(18px, 2.4vw, 24px);
   display: grid;
-  gap: 12px;
+  gap: 13px;
 }
 
 .job-top {
@@ -134,23 +144,27 @@ import { links } from '../data/links.ts'
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.job-heading {
+  display: grid;
   gap: 8px;
+}
+
+.job-stage-badge {
+  width: fit-content;
+  font-weight: 600;
 }
 
 .job-company {
   margin: 0;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--ink-primary);
 }
 
-.job-meta {
-  margin: 3px 0 0;
-  font-size: 13px;
-  color: var(--cyan);
-}
-
-.job-period {
+.job-role {
   font-size: 12px;
   padding: 4px 9px;
   border-radius: var(--radius-xs);
@@ -163,7 +177,7 @@ import { links } from '../data/links.ts'
   margin: 0;
   padding-left: 18px;
   display: grid;
-  gap: 7px;
+  gap: 6px;
   font-size: 13.5px;
   color: #cad7ef;
 }
@@ -172,65 +186,26 @@ import { links } from '../data/links.ts'
   color: var(--cyan);
 }
 
-.edu-card {
-  padding: 20px 22px;
-  display: grid;
-  gap: 14px;
-}
-
-.edu-header {
+.job-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-
-.edu-lang {
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.edu-list {
-  display: grid;
-  gap: 12px;
-}
-
-.edu-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 10px;
+  gap: 10px 16px;
+  padding-top: 6px;
   border-top: 1px solid var(--line-subtle);
 }
 
-.edu-row:first-child {
-  padding-top: 0;
-  border-top: 0;
+.job-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
 }
 
-.edu-school {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.edu-detail {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--ink-secondary);
-}
-
-.edu-period {
-  font-size: 12.5px;
-  color: var(--cyan);
-}
-
+/* Open source & articles */
 .assets-panel {
-  padding: 22px;
+  padding: clamp(18px, 2.4vw, 24px);
   display: grid;
   gap: 16px;
 }
@@ -245,18 +220,20 @@ import { links } from '../data/links.ts'
 
 .assets-title {
   margin: 4px 0 0;
-  font-size: 18px;
+  font-size: 18.5px;
   color: var(--ink-primary);
 }
 
-.pub-list {
+.pub-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .pub-item {
   display: grid;
   gap: 6px;
+  align-content: start;
   padding: 14px 15px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(148, 179, 255, 0.12);
@@ -280,7 +257,7 @@ import { links } from '../data/links.ts'
 }
 
 .pub-title {
-  font-size: 14px;
+  font-size: 13.8px;
   font-weight: 700;
   color: var(--ink-primary);
 }
@@ -296,13 +273,79 @@ import { links } from '../data/links.ts'
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin-top: auto;
+  padding-top: 4px;
   font-size: 12px;
   color: var(--cyan);
   font-weight: 500;
 }
 
+/* De-emphasized Education Footer Card */
+.edu-card {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-subtle);
+  background: rgba(7, 13, 27, 0.54);
+  display: grid;
+  gap: 10px;
+}
+
+.edu-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edu-lang {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.edu-list {
+  display: grid;
+  gap: 8px;
+}
+
+.edu-row {
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 179, 255, 0.08);
+}
+
+.edu-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.edu-line {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.edu-school {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.edu-sep {
+  margin-inline: 6px;
+  color: var(--ink-muted);
+}
+
+.edu-detail {
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 980px) {
-  .credentials-grid {
+  .pub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pub-grid {
     grid-template-columns: 1fr;
   }
 }

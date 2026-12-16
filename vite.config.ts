@@ -40,17 +40,7 @@ export default defineConfig(({ mode }) => {
             attrs: {
               rel: 'preload',
               as: 'image',
-              href: '/evidence/courier/admin-orders.webp',
-              fetchpriority: 'high',
-            },
-            injectTo: 'head',
-          },
-          {
-            tag: 'link',
-            attrs: {
-              rel: 'preload',
-              as: 'image',
-              href: '/evidence/courier/mini-booking.webp',
+              href: '/projects/aichat/sources-1440.webp',
               fetchpriority: 'high',
             },
             injectTo: 'head',

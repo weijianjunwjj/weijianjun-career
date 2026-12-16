@@ -1,7 +1,8 @@
 import { publicAsset } from '../utils/publicAsset.ts'
 import type { LightboxChapter } from '../components/MediaLightbox.vue'
+import { aiChat } from '../data/projects.ts'
 
-export type WorkCaseId = 'all' | 'courier' | 'analytics' | 'lowcode' | 'liveshop'
+export type WorkCaseId = 'all' | 'aichat' | 'courier' | 'analytics' | 'lowcode' | 'liveshop'
 export type CourierSubView = 'overview' | 'mini' | 'admin'
 
 export interface CaseValueTrio {
@@ -72,9 +73,9 @@ export interface AsyncScenario {
 
 export const workOverviewStats = [
   {
-    value: '4 大真实业务体系',
-    label: '中邮通 · 友谊时光 EBI · 低代码引擎 · LiveShop',
-    detail: '按业务复杂度与高级前端区分度排序，点击直达单项目深度验证',
+    value: '5 个可核验项目',
+    label: 'AIChat · 中邮通 · 友谊时光 EBI · 低代码 · LiveShop',
+    detail: 'AIChat 放在第一位，其后按业务复杂度进入单项目深度验证',
   },
   {
     value: '20 张实拍 + 2 录屏 + 2 交互沙盒',
@@ -90,9 +91,25 @@ export const workOverviewStats = [
 
 export const workIndexCards: WorkIndexCard[] = [
   {
+    id: 'aichat',
+    path: '/projects/aichat/',
+    number: '01',
+    tier: 'AI 应用 · 需求、审美与工程',
+    accent: 'violet',
+    company: '独立产品',
+    period: '2026',
+    title: 'AIChat · 多模型讨论与可撤回的长期记忆',
+    valuePitch:
+      '自己定义的 AI 对话应用：模型先独立思考再互相检验，综合时留下分歧；私人记忆按本轮、按模型授权，来源可以回到文件行号。',
+    proofItems: ['5 张高清运行图', '本轮记忆授权', '来源可纠正', '综合留分歧'],
+    thumb: publicAsset('projects/aichat/sources-1440.webp'),
+    thumbAlt: 'AIChat 用来源栏核对长期记忆的真实运行截图',
+    ctaLabel: '进入 AIChat 架构与截图',
+  },
+  {
     id: 'courier',
     path: '/projects/courier/',
-    number: '01',
+    number: '02',
     tier: '核心业务 · 快递履约双端',
     accent: 'cyan',
     company: '递吾件融',
@@ -110,7 +127,7 @@ export const workIndexCards: WorkIndexCard[] = [
   {
     id: 'analytics',
     path: '/projects/analytics/',
-    number: '02',
+    number: '03',
     tier: '架构治理 · 微前端数据平台',
     accent: 'violet',
     company: '友谊时光科技',
@@ -126,7 +143,7 @@ export const workIndexCards: WorkIndexCard[] = [
   {
     id: 'lowcode',
     path: '/projects/lowcode/',
-    number: '03',
+    number: '04',
     tier: '平台工程 · 低代码引擎沙盒',
     accent: 'emerald',
     company: '企业级低代码平台（脱敏）',
@@ -142,7 +159,7 @@ export const workIndexCards: WorkIndexCard[] = [
   {
     id: 'liveshop',
     path: '/projects/liveshop/',
-    number: '04',
+    number: '05',
     tier: '跨端电商 · App 与后台',
     accent: 'cyan',
     company: '递吾件融',
@@ -159,9 +176,69 @@ export const workIndexCards: WorkIndexCard[] = [
   },
 ]
 
+export const aichatCase = {
+  id: 'aichat' as const,
+  number: '01',
+  tier: 'AI 应用 · 需求、审美与工程',
+  company: '独立产品',
+  period: '2026',
+  title: 'AIChat · 多模型讨论与可撤回的长期记忆',
+  subtitle: aiChat.description,
+  valueTrio: {
+    whatIDid:
+      '独立定义并实现 AIChat。多个模型先各自思考，再互相检验；综合结论保留没谈拢的分歧。长期记忆命中后按本轮、按模型授权，引用可以回到文件和行号。',
+    hardProblem:
+      '多模型回答很容易被收成一份看起来一致的结论，私人记忆也容易在未确认时发给所有厂商。界面如果把过程、来源和未决分歧藏起来，读者无法判断该信到哪一步。',
+    whyItMatters:
+      '需求、界面和工程用同一条边界：没发生的步骤不画，没授权的记忆不发，没谈拢的分歧不抹平。下面五张高清截图可以逐张核对授权弹窗、引用行号和仍然列出的分歧。',
+  } satisfies CaseValueTrio,
+  stack: aiChat.stack,
+  pillars: aiChat.pillars,
+  evidence: aiChat.shots.map((shot) => ({
+    id: shot.id,
+    title: shot.title,
+    tag: shot.label,
+    src: shot.image,
+    thumb: shot.image,
+    alt: shot.alt,
+    caption: shot.text,
+    provenance: 'AIChat 本机真实运行截图',
+    aspect: 'desktop' as const,
+  })),
+  evidenceNote:
+    '五张图都是 AIChat 本机真实界面，已去掉浏览器外框。记忆内容来自本人已审核的长期档案，不是生成的假界面。',
+  decisions: [
+    {
+      index: '01',
+      title: '综合时保留没谈拢的分歧',
+      problem:
+        '多个模型很容易被包装成一份丝滑结论。读者看完不知道谁改了口，也不知道哪一条其实没有被采纳。',
+      decision:
+        '流程固定为独立思考、互相检验、再综合。综合页只采用模型原文里写明的改口和未决分歧；什么都没写明时，不另做一套推测，也不显示这个入口。',
+      outcome: '结论旁边仍然列出还剩哪些分歧。没用到记忆或网络时，界面直接写明判断只来自模型自身。',
+    },
+    {
+      index: '02',
+      title: '光路：暖色给人，白光只给结论',
+      problem: '问题、某个模型的回答、来源和综合结论如果用同一套颜色，读者分不清哪一句该停下来核对。',
+      decision:
+        '界面遵循设计系统「光路」。暖色只属于人和主操作，每个模型一条冷色，白光只留给综合后的结论。先给能读的结论，过程和来源按需展开。只画真实发生的步骤。',
+      outcome: '空状态、授权弹窗、来源栏和综合页是同一套纵深，而不是四套临时样式。',
+    },
+    {
+      index: '03',
+      title: '私人记忆按本轮授权，引用回到文件行号',
+      problem: '长期资料一旦默认塞进所有模型，使用者无法知道这次发出去了什么，也没法核对或撤回。',
+      decision:
+        '命中个人资料时先停下，按简历、职业经历和其他记忆计数，由人勾选本轮允许的模型。未勾选的不接收，且不会写成长期授权。授权记在本轮，由服务端复核。引用带回文件、标题和行号，可以停用或纠正。',
+      outcome: '授权弹窗、来源栏，以及档案里没有的信息直接说没有，可以在同一条对话里核对。',
+    },
+  ] satisfies DecisionCard[],
+}
+
 export const courierCase = {
   id: 'courier' as const,
-  number: '01',
+  number: '02',
   tier: '核心业务 · 快递履约双端体系',
   company: '递吾件融网络科技有限公司',
   period: '2023.08 — 2025.05',
@@ -495,7 +572,7 @@ export const courierCase = {
 
 export const lowcodeCase = {
   id: 'lowcode' as const,
-  number: '03',
+  number: '04',
   tier: '平台工程 · 物料与数据层',
   scopeLabel: '企业级低代码平台 · Vue 3 组件库包',
   title: '企业级低代码平台 · 物料协议、图表数据层与渲染权限',
@@ -572,7 +649,7 @@ export const lowcodeCase = {
 
 export const analyticsCase = {
   id: 'analytics' as const,
-  number: '02',
+  number: '03',
   tier: '架构治理 · 微前端数据平台与渐进治理',
   company: '友谊时光科技股份有限公司',
   period: '2025.08 — 2026.05',
@@ -664,7 +741,7 @@ export const analyticsCase = {
 
 export const liveshopCase = {
   id: 'liveshop' as const,
-  number: '04',
+  number: '05',
   tier: '跨端电商 · 海外社交电商 App 与运营后台',
   company: '递吾件融网络科技有限公司',
   period: '2023.08 — 2025.05',

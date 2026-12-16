@@ -11,13 +11,14 @@ import {
   WORK_SITE_URL,
 } from '../src/data/siteConfig.ts'
 import { links, navigation } from '../src/data/links.ts'
-import { aiCompanions, gatewayProjects, heroStageItems, novaWing } from '../src/data/projects.ts'
+import { aiChat, aiCompanions, gatewayProjects, heroStageItems, novaWing } from '../src/data/projects.ts'
 import { articles, openSource } from '../src/data/articles.ts'
 import { stackDomains } from '../src/data/skills.ts'
 import { education, experience } from '../src/data/experience.ts'
 import { profile } from '../src/data/profile.ts'
 import { socialTags } from '../scripts/site-meta.ts'
 import {
+  aichatCase,
   analyticsCase,
   courierCase,
   liveshopCase,
@@ -29,7 +30,7 @@ import workRoutes from '../src/work/routes.json' with { type: 'json' }
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex')
 
 test('unified career positioning, factual history, unified 4-case order and zero internal leakage', () => {
-  assert.equal(POSITIONING, '高级前端工程师 · AI 工程化加持')
+  assert.equal(POSITIONING, '高级前端工程师 · 全栈与 AI 工程化')
   assert.equal(profile.positioning, POSITIONING)
   assert.equal(profile.email, '2661043132@qq.com')
   assert.equal(profile.phone, '18352517082')
@@ -39,40 +40,50 @@ test('unified career positioning, factual history, unified 4-case order and zero
     experience.map((e) => e.company),
     [
       '友谊时光科技股份有限公司',
-      '递吾件融网络科技有限公司',
-      '文思海辉智科科技有限公司无锡分公司',
+      '南京递吾件融网络科技有限公司',
+      '文思海辉智科科技有限公司',
     ],
   )
   assert.deepEqual(
     experience.map((e) => e.period),
-    ['2025.08 — 2026.05', '2023.08 — 2025.05', '2019.03 — 2023.07'],
+    ['2025 — 2026', '2023 — 2025', '2019 — 2023'],
   )
   assert.equal(education.length, 2)
   assert.equal(education[0].school, '南京邮电大学')
-  assert.equal(education[0].period, '2024 — 2026')
+  assert.equal(education[0].degree, '非全日制本科')
+  assert.equal(education[0].period, '2023 — 2026')
   assert.equal(stackDomains.length, 6)
   assert.ok(stackDomains.every((d) => d.items.length === 4))
   assert.equal(articles[0].title, '页面级 Scope：复杂页面的状态边界')
   assert.equal(openSource.length, 4)
 
-  const expectedOrder = ['courier', 'analytics', 'lowcode', 'liveshop']
+  const expectedEnterpriseOrder = ['analytics', 'courier', 'lowcode', 'liveshop']
+  const expectedHeroOrder = ['aichat', ...expectedEnterpriseOrder]
+  const expectedWorkOrder = ['aichat', 'courier', 'analytics', 'lowcode', 'liveshop']
   assert.deepEqual(
     heroStageItems.map((p) => p.id),
-    expectedOrder,
+    expectedHeroOrder,
   )
   assert.deepEqual(
     gatewayProjects.map((p) => p.id),
-    expectedOrder,
+    expectedEnterpriseOrder,
   )
   assert.deepEqual(
     workIndexCards.map((p) => p.id),
-    expectedOrder,
+    expectedWorkOrder,
   )
-  assert.equal(courierCase.number, '01')
-  assert.equal(analyticsCase.number, '02')
-  assert.equal(lowcodeCase.number, '03')
-  assert.equal(liveshopCase.number, '04')
-  for (const c of [courierCase, analyticsCase, lowcodeCase, liveshopCase]) {
+  assert.equal(workIndexCards[0].id, 'aichat')
+  assert.equal(aiChat.number, '01')
+  assert.equal(aiChat.shots.length, 5)
+  assert.equal(links.workAichat, 'https://work.weijianjun.me/projects/aichat/')
+  assert.equal(aichatCase.number, '01')
+  assert.equal(aichatCase.evidence.length, 5)
+  assert.equal(aichatCase.decisions.length, 3)
+  assert.equal(courierCase.number, '02')
+  assert.equal(analyticsCase.number, '03')
+  assert.equal(lowcodeCase.number, '04')
+  assert.equal(liveshopCase.number, '05')
+  for (const c of [aichatCase, courierCase, analyticsCase, lowcodeCase, liveshopCase]) {
     assert.ok(c.valueTrio.whatIDid.length > 10)
     assert.ok(c.valueTrio.hardProblem.length > 10)
     assert.ok(c.valueTrio.whyItMatters.length > 10)
@@ -93,6 +104,8 @@ test('unified career positioning, factual history, unified 4-case order and zero
       gatewayProjects,
       heroStageItems,
       workIndexCards,
+      aiChat,
+      aichatCase,
       novaWing,
       aiCompanions,
       stackDomains,
@@ -189,6 +202,12 @@ test('main site production dist contains metadata, evidence assets, version.json
     '/evidence/portfolio/liveshop-orders.webp',
     '/evidence/portfolio/liveshop-orders-720.webp',
     '/evidence/liveshop/app-home-720.webp',
+    '/projects/aichat/desk.webp',
+    '/projects/aichat/grant.webp',
+    '/projects/aichat/sources.webp',
+    '/projects/aichat/sources-1440.webp',
+    '/projects/aichat/minds.webp',
+    '/projects/aichat/synthesis.webp',
     '/projects/nova-wing/demo-preview.mp4',
     '/evidence/liveshop/app-home.webp',
     '/evidence/liveshop/app-person.webp',
@@ -266,6 +285,12 @@ test('work subsite dist-work emits all static routes with distinct titles, CNAME
     '/evidence/liveshop/app-detail.webp',
     '/evidence/liveshop/app-order.webp',
     '/evidence/liveshop/app-community.webp',
+    '/projects/aichat/desk.webp',
+    '/projects/aichat/grant.webp',
+    '/projects/aichat/sources.webp',
+    '/projects/aichat/sources-1440.webp',
+    '/projects/aichat/minds.webp',
+    '/projects/aichat/synthesis.webp',
   ]) {
     const info = await stat(new URL(`../dist-work${media}`, import.meta.url))
     assert.ok(info.size > 1000, `${media} should be non-empty`)
