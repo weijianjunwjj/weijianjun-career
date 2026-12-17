@@ -8,7 +8,7 @@ export const AVAILABILITY_HINT = '欢迎备注公司与岗位直接沟通，也�
 
 export const RESUME_FILENAME = '魏建军-资深7年前端-18352517082.pdf'
 export const RESUME_LEGACY_FILENAME = 'wei-jianjun-resume.pdf'
-export const RESUME_SHA256 = '08eab5fe16ead1e965149a879fe30c62b3790f083ad9e360f39753e28252622c'
+export const RESUME_SHA256 = '21459ba5151817400eb2c4f938391ec6324acad7c721ad474baa50750bd58e9c'
 
 export const RESUME_PATH = `resume/${encodeURIComponent(RESUME_FILENAME)}`
 export const RESUME_HREF = publicAsset(RESUME_PATH)
