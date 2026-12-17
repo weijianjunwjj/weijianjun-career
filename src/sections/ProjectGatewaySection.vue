@@ -146,7 +146,7 @@ function cardSrc(thumb: string | undefined, image: string | undefined) {
           </span>
           <h2 class="section-title">代表作品：AIChat 放在最前</h2>
           <p class="section-lead">
-            当前主推的是自己定义问题、界面和工程边界的 AI 应用 AIChat。其后仍是上市公司数据平台、NovaWing，以及快递、低代码和电商证据。高清运行截图在
+            首推独立设计与落地的本地多模型研判应用 AIChat，其后是上市公司数据平台、NovaWing 以及快递、低代码与海外电商项目。完整架构与高清实机截图见
             <strong class="highlight-domain">work.weijianjun.me</strong>。
           </p>
         </div>
@@ -1572,9 +1572,8 @@ function cardSrc(thumb: string | undefined, image: string | undefined) {
 
 .aichat-stage img {
   width: 100%;
-  max-height: 560px;
-  object-fit: contain;
-  object-position: center top;
+  height: auto;
+  display: block;
   background: #070d1c;
 }
 

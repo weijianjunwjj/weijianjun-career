@@ -89,12 +89,12 @@ function openGallery(startIndex: number, event: MouseEvent) {
               <LazyImg :src="activeShot.src" :alt="activeShot.alt" :width="2000" :height="990" />
               <span class="optical-zoom-hint">
                 <AppIcon name="expand" :size="12" />
-                <span>高清放大查验</span>
+                <span>点击放大 / 1:1 原图</span>
               </span>
             </button>
           </div>
 
-          <aside class="replay-sidebar">
+          <div class="replay-sidebar">
             <div class="active-shot-info">
               <span class="badge badge-violet">{{ activeShot.provenance }}</span>
               <h3 class="shot-heading">{{ activeShot.title }}</h3>
@@ -109,7 +109,7 @@ function openGallery(startIndex: number, event: MouseEvent) {
                 :class="{ 'is-active': activeIdx === idx }"
                 @click="activeIdx = idx"
               >
-                <LazyImg :src="shot.src" :alt="shot.title" :width="88" :height="56" />
+                <LazyImg :src="shot.src" :alt="shot.title" :width="160" :height="80" />
                 <span class="thumb-meta">
                   <span class="mono thumb-tag">{{ shot.tag }}</span>
                   <span class="thumb-title">{{ shot.title }}</span>
@@ -117,29 +117,29 @@ function openGallery(startIndex: number, event: MouseEvent) {
               </button>
             </div>
             <p class="provenance-note">{{ aichatCase.evidenceNote }}</p>
-          </aside>
+          </div>
         </div>
       </div>
 
       <div id="aichat-architecture" class="glass-panel arch-panel">
-        <span class="eyebrow">ARCHITECTURE · WHAT IS ACTUALLY SEPARATED</span>
-        <h2 class="arch-title">架构只拆真实存在的边界</h2>
+        <span class="eyebrow">ARCHITECTURE · CORE BOUNDARIES</span>
+        <h2 class="arch-title">系统分层与核心工程边界</h2>
         <ol class="arch-list">
           <li>
-            <strong>工作台</strong>
-            React 与 TypeScript 负责对话、回合和来源栏。空状态、授权弹窗和综合页共用同一套光路，不另起视觉。
+            <strong>前端工作台（React 19 + TypeScript + Vite）</strong>
+            采用三栏对话布局（会话列表 / 主结论区 / 来源与思考详情侧栏），主界面优先展示可读结论，独立思考原文、互检过程与记忆来源按需展开。
           </li>
           <li>
-            <strong>回合</strong>
-            多模型先独立产出，再进入互相检验。综合只摘录原文里写明的改口和未决分歧。
+            <strong>多模型回合编排</strong>
+            单次提问拆分为「独立思考 → 多轮互相检验 → 综合与分歧提取」有界状态流；综合页结构化输出策略与反对理由，并只摘录模型原文中明确保留的分歧，不做额外脑补。
           </li>
           <li>
-            <strong>记忆</strong>
-            NestJS 从本机已审核档案检索。命中个人资料时先停在授权层，按模型记在本轮，服务端再复核一次。
+            <strong>本地记忆检索与按轮授权（NestJS + SQLite）</strong>
+            后端只读检索本机已审核的白名单档案；命中个人资料时先暂停发送并弹窗计数，由用户按模型勾选本轮放行，授权范围绑定当次请求并由服务端二次校验，避免隐私默认外发。
           </li>
           <li>
-            <strong>引用</strong>
-            每条依据带回文件、标题和行号，可以停用或纠正。没有用到记忆或网络时，回答里写明。
+            <strong>来源溯源与可纠偏闭环</strong>
+            每条注入的记忆片段均回传文件路径与行号，支持单条停用或纠正；未调用记忆或联网时直接标明“仅基于模型自身知识”，档案缺失内容明确说明没有。
           </li>
         </ol>
       </div>
@@ -274,24 +274,26 @@ function openGallery(startIndex: number, event: MouseEvent) {
 
 .replay-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.7fr);
-  gap: 18px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
 .replay-primary img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  object-position: center top;
+  height: auto;
+  display: block;
   background: #070d1c;
 }
 
-.replay-sidebar,
+.replay-sidebar {
+  display: grid;
+  gap: 12px;
+}
+
 .active-shot-info,
 .thumb-meta {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .active-shot-info {
@@ -314,20 +316,21 @@ function openGallery(startIndex: number, event: MouseEvent) {
 
 .thumb-list {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .thumb-item {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   padding: 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-subtle);
   background: rgba(5, 10, 22, 0.78);
   text-align: left;
   cursor: pointer;
-  align-items: center;
+  align-content: start;
 }
 
 .thumb-item.is-active {
@@ -336,10 +339,11 @@ function openGallery(startIndex: number, event: MouseEvent) {
 }
 
 .thumb-item img {
-  width: 88px;
-  height: 56px;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  height: auto;
   object-fit: cover;
-  object-position: top left;
+  object-position: top center;
   border-radius: 5px;
   background: #070d1c;
 }
@@ -366,9 +370,12 @@ function openGallery(startIndex: number, event: MouseEvent) {
 }
 
 @media (max-width: 1024px) {
-  .replay-main,
   .pillar-strip {
     grid-template-columns: 1fr;
+  }
+
+  .thumb-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
 
               <h1 class="work-hero-title">AIChat 与真实业务证据</h1>
               <p class="work-hero-lead">
-                AIChat 放在第一位，说明我怎么定 AI 应用的需求、界面和工程边界。其后是四个商业项目。点进任意一项，首屏就是价值结论、高清截图和取舍。
+                AIChat 放在第一位，展示我从痛点定义、交互设计到全栈落地的 AI 应用实践；其后是四个真实商业项目。点进任意案例，首屏即见价值结论、实机截图与核心工程取舍。
               </p>
 
               <div class="work-hero-actions">
