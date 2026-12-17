@@ -34,19 +34,18 @@ test('unified career positioning, factual history, unified 4-case order and zero
   assert.equal(profile.positioning, POSITIONING)
   assert.equal(profile.email, '2661043132@qq.com')
   assert.equal(profile.phone, '18352517082')
-  assert.equal(profile.careerSnapshot.length, 3)
-  assert.equal(experience.length, 3)
+  assert.equal(profile.careerSnapshot.length, 2)
+  assert.equal(experience.length, 2)
   assert.deepEqual(
     experience.map((e) => e.company),
     [
       '友谊时光科技股份有限公司',
-      '南京递吾件融网络科技有限公司',
-      '文思海辉智科科技有限公司',
+      '文思海辉智科科技有限公司无锡分公司',
     ],
   )
   assert.deepEqual(
     experience.map((e) => e.period),
-    ['2025 — 2026', '2023 — 2025', '2019 — 2023'],
+    ['2025 — 2026', '2019 — 2025'],
   )
   assert.equal(education.length, 2)
   assert.equal(education[0].school, '南京邮电大学')
@@ -118,7 +117,7 @@ test('unified career positioning, factual history, unified 4-case order and zero
       analyticsCase,
       liveshopCase,
     }),
-    /fly[- ]?weave|速众|suconnect|su-ui/i,
+    /fly[- ]?weave|速众|suconnect|su-ui|递吾件融/i,
   )
 })
 

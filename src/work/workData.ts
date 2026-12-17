@@ -112,7 +112,7 @@ export const workIndexCards: WorkIndexCard[] = [
     number: '02',
     tier: '核心业务 · 快递履约双端',
     accent: 'cyan',
-    company: '递吾件融',
+    company: '文思海辉智科（无锡）',
     period: '2023.08 — 2025.05',
     title: '中邮通快递体系 · 逍遥邮小程序与运营后台',
     valuePitch:
@@ -162,7 +162,7 @@ export const workIndexCards: WorkIndexCard[] = [
     number: '05',
     tier: '跨端电商 · App 与后台',
     accent: 'cyan',
-    company: '递吾件融',
+    company: '文思海辉智科（无锡）',
     period: '2023.08 — 2025.05',
     title: 'LiveShop 海外社交电商 · uni-app 与后台',
     valuePitch:
@@ -242,7 +242,7 @@ export const courierCase = {
   id: 'courier' as const,
   number: '02',
   tier: '核心业务 · 快递履约双端体系',
-  company: '递吾件融网络科技有限公司',
+  company: '文思海辉智科科技有限公司无锡分公司',
   period: '2023.08 — 2025.05',
   title: '中邮通快递体系 · 逍遥邮小程序与运营管理后台',
   subtitle:
@@ -344,8 +344,8 @@ export const courierCase = {
       title: '履约后微信支付按时扣款',
       tag: '05 结算闭环',
       src: publicAsset('evidence/courier/mini-settlement.webp'),
-      alt: '微信支付按时支付成功通知与递吾件融 2 元扣款完成页面',
-      caption: '完整闭合「先寄后付」履约周期，验证真实商户主体（递吾件融）的扣款回调通知。',
+      alt: '微信支付按时支付成功通知与商户 2 元扣款完成页面',
+      caption: '完整闭合「先寄后付」履约周期，验证真实商户主体的扣款回调通知。',
       provenance: '历史真机脱敏截图',
       aspect: 'phone',
     },
@@ -745,7 +745,7 @@ export const liveshopCase = {
   id: 'liveshop' as const,
   number: '05',
   tier: '跨端电商 · 海外社交电商 App 与运营后台',
-  company: '递吾件融网络科技有限公司',
+  company: '文思海辉智科科技有限公司无锡分公司',
   period: '2023.08 — 2025.05',
   title: 'LiveShop 海外社交电商 · uni-app 客户端与运营管理后台',
   subtitle:
