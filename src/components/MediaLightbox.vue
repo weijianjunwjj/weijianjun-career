@@ -42,6 +42,7 @@ const currentIndex = ref(0)
 const activeItem = computed<LightboxItem | null>(() => props.items[currentIndex.value] ?? null)
 const canNavigate = computed(() => props.items.length > 1)
 const videoSrcOverride = ref<string | null>(null)
+const isZoomed = ref(false)
 
 const activeVideoSrc = computed(() => {
   const item = activeItem.value
@@ -72,6 +73,7 @@ watch(
   async ([isOpen, idx]) => {
     currentIndex.value = Math.max(0, Math.min(idx, Math.max(0, props.items.length - 1)))
     videoSrcOverride.value = null
+    isZoomed.value = false
     if (typeof window !== 'undefined') {
       window.removeEventListener('keydown', handleGlobalKeydown)
       if (isOpen) {
@@ -121,7 +123,13 @@ function step(delta: number) {
   if (!canNavigate.value) return
   videoRef.value?.pause()
   videoSrcOverride.value = null
+  isZoomed.value = false
   currentIndex.value = (currentIndex.value + delta + props.items.length) % props.items.length
+}
+
+function toggleZoom() {
+  if (activeItem.value?.kind !== 'image') return
+  isZoomed.value = !isZoomed.value
 }
 
 function switchVideo(nextSrc: string) {
@@ -172,6 +180,26 @@ function handleKeydown(event: KeyboardEvent) {
 
         <div class="lightbox-controls">
           <button
+            v-if="activeItem.kind === 'image'"
+            type="button"
+            class="btn btn-ghost btn-sm"
+            :aria-pressed="isZoomed"
+            @click="toggleZoom"
+          >
+            <AppIcon name="expand" :size="14" />
+            <span>{{ isZoomed ? '适应窗口' : '1:1 原图' }}</span>
+          </button>
+          <a
+            v-if="activeItem.kind === 'image'"
+            :href="activeItem.src"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost btn-sm"
+          >
+            <span>新标签原图</span>
+            <AppIcon name="arrow-up-right" :size="14" />
+          </a>
+          <button
             v-if="canNavigate"
             type="button"
             class="btn btn-ghost btn-sm"
@@ -201,12 +229,15 @@ function handleKeydown(event: KeyboardEvent) {
         </div>
       </header>
 
-      <div class="lightbox-body">
+      <div class="lightbox-body" :class="{ 'is-zoomed': isZoomed && activeItem.kind === 'image' }">
         <img
           v-if="activeItem.kind === 'image'"
           :src="activeItem.src"
           :alt="activeItem.alt || activeItem.title"
           class="lightbox-image"
+          :class="{ 'is-zoomed': isZoomed }"
+          :title="isZoomed ? '点击恢复适应窗口' : '点击切换 1:1 原图'"
+          @click="toggleZoom"
         />
         <div v-else class="lightbox-video-wrap">
           <video
@@ -267,9 +298,9 @@ function handleKeydown(event: KeyboardEvent) {
 
 <style scoped>
 .lightbox-dialog {
-  width: min(1120px, calc(100vw - 28px));
-  max-width: 1120px;
-  max-height: calc(100vh - 28px);
+  width: min(1680px, calc(100vw - 24px));
+  max-width: 1680px;
+  max-height: calc(100vh - 24px);
   margin: auto;
   padding: 0;
   border: 1px solid rgba(56, 232, 255, 0.34);
@@ -340,19 +371,32 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 .lightbox-body {
-  padding: 20px;
+  padding: 16px;
   overflow: auto;
   display: grid;
   place-items: center;
   background: #03060f;
 }
 
+.lightbox-body.is-zoomed {
+  place-items: start;
+}
+
 .lightbox-image {
-  max-height: 74vh;
+  max-height: 80vh;
   width: auto;
   max-width: 100%;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(148, 179, 255, 0.18);
+  cursor: zoom-in;
+}
+
+.lightbox-image.is-zoomed {
+  max-height: none;
+  max-width: none;
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
 }
 
 .lightbox-video-wrap {
