@@ -33,8 +33,8 @@ const activeNode = computed(() => novaWing.flow[activeNodeIndex.value] ?? novaWi
 const activeEvidence = computed(
   () => novaWing.evidence[activeEvidenceIndex.value] ?? novaWing.evidence[0],
 )
-const activeAiShotIndex = ref(0)
-const activeAiShot = computed(() => aiChat.shots[activeAiShotIndex.value] ?? aiChat.shots[0])
+const aiVideoRef = ref<HTMLVideoElement | null>(null)
+const activeAiChapter = ref(0)
 
 function inspectProject(project: GatewayProject, event: MouseEvent, startIndex = 0) {
   const items: LightboxItem[] = [
@@ -108,6 +108,41 @@ function openDemoVideo(event: MouseEvent, useFull = false) {
         previewLabel: novaWing.demo.switchPreviewLabel,
         fullLabel: novaWing.demo.switchFullLabel,
         bilibiliUrl: novaWing.demo.bilibiliUrl,
+      },
+    ],
+    startIndex: 0,
+    trigger: event.currentTarget as HTMLElement | null,
+  })
+}
+
+function jumpAiChapter(index: number, seconds: number) {
+  activeAiChapter.value = index
+  const video = aiVideoRef.value
+  if (!video) return
+  const seekAndPlay = () => {
+    video.currentTime = seconds
+    void video.play().catch(() => {})
+  }
+  if (video.readyState >= 1) {
+    seekAndPlay()
+  } else {
+    video.addEventListener('loadedmetadata', seekAndPlay, { once: true })
+    video.load()
+  }
+}
+
+function openAiVideoLightbox(event: MouseEvent) {
+  aiVideoRef.value?.pause()
+  emit('openMedia', {
+    items: [
+      {
+        kind: 'video',
+        src: aiChat.demo.src,
+        poster: aiChat.demo.poster,
+        title: `${aiChat.demo.title}（${aiChat.demo.duration}）`,
+        caption: aiChat.demo.description,
+        provenance: aiChat.demo.provenance,
+        chapters: aiChat.demo.chapters,
       },
     ],
     startIndex: 0,
@@ -220,46 +255,72 @@ function cardSrc(thumb: string | undefined, image: string | undefined) {
           </div>
 
           <div class="aichat-stage">
-            <div class="evidence-tabs" role="tablist" aria-label="切换 AIChat 真实运行截图">
-              <button
-                v-for="(shot, idx) in aiChat.shots"
-                :key="shot.id"
-                type="button"
-                role="tab"
-                :aria-selected="activeAiShotIndex === idx"
-                class="evidence-tab"
-                :class="{ 'is-active': activeAiShotIndex === idx }"
-                @click="activeAiShotIndex = idx"
-              >
-                {{ shot.label }}
-              </button>
-            </div>
-            <div class="optical-frame">
-              <div class="optical-frame-bar">
+            <div class="optical-frame aichat-video-frame">
+              <div class="optical-frame-bar aichat-video-bar">
                 <span class="optical-dots"><span /><span /><span /></span>
-                <span class="optical-bar-label">真实运行 · {{ activeAiShot.label }}</span>
-              </div>
-              <button
-                type="button"
-                class="optical-media-btn"
-                :aria-label="`放大查看 AIChat ${activeAiShot.label} 高清截图`"
-                @click="openAiShot($event, activeAiShotIndex)"
-              >
-                <LazyImg
-                  :src="activeAiShot.image"
-                  :alt="activeAiShot.alt"
-                  :width="activeAiShot.width"
-                  :height="activeAiShot.height"
-                />
-                <span class="optical-zoom-hint">
-                  <AppIcon name="expand" :size="12" />
-                  <span>查看高清原图</span>
+                <span class="optical-bar-label">
+                  实机演示录屏 · {{ aiChat.demo.duration }} · {{ aiChat.demo.provenance }}
                 </span>
+                <button
+                  type="button"
+                  class="aichat-video-expand"
+                  aria-label="放大播放 AIChat 实机演示视频"
+                  @click="openAiVideoLightbox($event)"
+                >
+                  <AppIcon name="expand" :size="12" />
+                  <span>放大 / 分章播放</span>
+                </button>
+              </div>
+              <video
+                ref="aiVideoRef"
+                class="aichat-video"
+                controls
+                preload="none"
+                playsinline
+                :poster="aiChat.demo.poster"
+                :src="aiChat.demo.src"
+              />
+            </div>
+
+            <div class="aichat-chapters" role="group" aria-label="AIChat 演示视频章节跳转">
+              <button
+                v-for="(chapter, idx) in aiChat.demo.chapters"
+                :key="chapter.timeText"
+                type="button"
+                class="evidence-tab"
+                :class="{ 'is-active': activeAiChapter === idx }"
+                @click="jumpAiChapter(idx, chapter.seconds)"
+              >
+                <span class="mono">{{ chapter.timeText }}</span>
+                <span>{{ chapter.label }}</span>
               </button>
             </div>
-            <div class="evidence-caption-box">
-              <p class="evidence-caption-title">{{ activeAiShot.title }}</p>
-              <p class="evidence-caption-text">{{ activeAiShot.text }}</p>
+
+            <div class="aichat-shots-block">
+              <div class="aichat-shots-head">
+                <span class="mono aichat-shots-kicker">SUPPORTING SCREENS · 5 张 2000px 辅助截图（点击放大核对细节）</span>
+              </div>
+              <div class="aichat-thumb-strip">
+                <button
+                  v-for="(shot, idx) in aiChat.shots"
+                  :key="shot.id"
+                  type="button"
+                  class="aichat-thumb-card"
+                  :aria-label="`放大查看 AIChat ${shot.label} 高清截图`"
+                  @click="openAiShot($event, idx)"
+                >
+                  <LazyImg
+                    :src="shot.image"
+                    :alt="shot.alt"
+                    :width="320"
+                    :height="160"
+                  />
+                  <span class="aichat-thumb-meta">
+                    <span class="mono aichat-thumb-tag">{{ shot.label }}</span>
+                    <span class="aichat-thumb-title">{{ shot.title }}</span>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1567,14 +1628,110 @@ function cardSrc(thumb: string | undefined, image: string | undefined) {
 
 .aichat-stage {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
-.aichat-stage img {
+.aichat-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aichat-video-expand {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(240, 147, 92, 0.42);
+  background: rgba(240, 147, 92, 0.12);
+  color: #ffd0a8;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.aichat-video {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
   display: block;
   background: #070d1c;
+}
+
+.aichat-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aichat-chapters .evidence-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aichat-shots-block {
+  display: grid;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.aichat-shots-kicker {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.aichat-thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.aichat-thumb-card {
+  display: grid;
+  gap: 7px;
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-subtle);
+  background: rgba(5, 10, 22, 0.78);
+  text-align: left;
+  cursor: pointer;
+  align-content: start;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.aichat-thumb-card:hover,
+.aichat-thumb-card:focus-visible {
+  border-color: rgba(240, 147, 92, 0.68);
+  background: rgba(240, 147, 92, 0.1);
+}
+
+.aichat-thumb-card img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 5px;
+  background: #070d1c;
+}
+
+.aichat-thumb-meta {
+  display: grid;
+  gap: 3px;
+}
+
+.aichat-thumb-tag {
+  font-size: 10.5px;
+  color: #ffd0a8;
+}
+
+.aichat-thumb-title {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 1024px) {
@@ -1583,6 +1740,10 @@ function cardSrc(thumb: string | undefined, image: string | undefined) {
   .companions-row,
   .aichat-pillars {
     grid-template-columns: 1fr;
+  }
+
+  .aichat-thumb-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .quick-compare-grid {

@@ -63,14 +63,14 @@ test('gateway and nova cards use thumbs while lightbox keeps HD sources', () => 
   assert.equal(typeof novaWing.demo.bilibiliUrl, 'string')
 })
 
-test('built index.html is prerendered with hero copy and image preload', async () => {
+test('built index.html is prerendered with whitepaper overview and poster preload', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
   assert.match(html, /<div id="app">[\s\S]+id="top"/)
-  assert.ok(html.includes(profile.headlineTop))
-  assert.ok(html.includes(profile.headlineBottom))
+  assert.ok(html.includes('资深全栈与 AI 工程化技术白皮书'))
+  assert.ok(html.includes('5,249条自动化用例'))
   assert.match(
     html,
-    /<link[^>]+rel="preload"[^>]+as="image"[^>]+href="\/projects\/aichat\/sources-1440\.webp"/,
+    /<link[^>]+rel="preload"[^>]+as="image"[^>]+href="\/projects\/aichat\/aichat-poster\.webp"/,
   )
   assert.match(html, /fetchpriority="high"/)
   assert.doesNotMatch(html, /lowcode-workbench\.jpg|sdk-monitor\.jpg|liveshop-orders\.jpg/)
@@ -99,20 +99,20 @@ test('main entry JS is sentry-free while Sentry lives in a delayed async chunk',
 
   const raw = await readFile(entryPath)
   const gz = gzipSync(raw, { level: 9 }).length
-  assert.ok(gz >= 50 * 1024, `main entry gzip ${gz} bytes is below the static-section floor`)
-  assert.ok(gz <= 58 * 1024, `main entry gzip ${gz} bytes exceeds 58KB target`)
+  assert.ok(gz >= 30 * 1024, `main entry gzip ${gz} bytes is unexpectedly tiny`)
+  assert.ok(gz <= 65 * 1024, `main entry gzip ${gz} bytes exceeds 65KB target`)
 })
 
-test('built index.html ships a single stylesheet with below-fold section CSS', async () => {
+test('built index.html ships a single stylesheet with whitepaper layout CSS', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
   const sheets = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map((m) => m[0])
   assert.equal(sheets.length, 1, `expected 1 stylesheet, got ${sheets.length}`)
   const href = sheets[0].match(/href="([^"]+\.css)"/)?.[1]
   assert.ok(href, 'missing stylesheet href')
   const css = await readFile(new URL(`../dist${href}`, import.meta.url), 'utf8')
-  assert.match(css, /\.contact-section/)
-  assert.match(css, /\.credentials-grid/)
-  assert.match(css, /\.nova-workbench/)
+  assert.match(css, /\.doc-shell/)
+  assert.match(css, /\.adr-card/)
+  assert.match(css, /\.closing-card/)
 })
 
 test('Sentry stays off the critical path until window load completes', async () => {
@@ -124,23 +124,25 @@ test('Sentry stays off the critical path until window load completes', async () 
   assert.match(main, /#sentry-test/)
 })
 
-test('below-fold lazy images omit real src in prerendered HTML', async () => {
+test('prerendered html does not eagerly load below-fold images or autoplay video', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
   const appHtml = html.match(/<div id="app">([\s\S]*)<\/div>\s*<noscript>/)?.[1] ?? html
-  assert.doesNotMatch(appHtml, /src="\/evidence\/portfolio\/lowcode-workbench/)
-  assert.doesNotMatch(appHtml, /src="\/evidence\/portfolio\/liveshop-orders/)
-  assert.doesNotMatch(appHtml, /src="\/evidence\/liveshop\/app-home/)
-  assert.doesNotMatch(appHtml, /src="\/evidence\/courier\/admin-orders/)
-  assert.doesNotMatch(appHtml, /src="\/projects\/aichat\/sources\.webp"/)
-  assert.match(appHtml, /src="\/projects\/aichat\/sources-1440\.webp"/)
+  assert.match(appHtml, /poster="\/projects\/aichat\/aichat-poster\.webp"/)
+  assert.match(appHtml, /poster="\/projects\/nova-wing\/novawing-poster\.webp"/)
+  assert.match(appHtml, /poster="\/projects\/offerflow\/offerflow-poster\.webp"/)
+  assert.doesNotMatch(appHtml, /\bautoplay\b/)
 })
 
-test('nova preview video exists, original demo stays large, wechat qr is untouched', async () => {
-  const preview = await stat(new URL('../public/projects/nova-wing/demo-preview.mp4', import.meta.url))
-  assert.ok(preview.size > 1 * 1024 * 1024)
-  assert.ok(preview.size < 10 * 1024 * 1024)
-  const demo = await stat(new URL('../public/projects/nova-wing/demo.mp4', import.meta.url))
-  assert.ok(demo.size > 70 * 1024 * 1024)
+test('three subtitled whitepaper videos exist and stay under 8MB each', async () => {
+  for (const rel of [
+    '../public/projects/aichat/aichat.mp4',
+    '../public/projects/nova-wing/novawing.mp4',
+    '../public/projects/offerflow/offerflow.mp4',
+  ]) {
+    const info = await stat(new URL(rel, import.meta.url))
+    assert.ok(info.size > 500 * 1024, `${rel} too small`)
+    assert.ok(info.size < 8 * 1024 * 1024, `${rel} exceeds 8MB`)
+  }
 })
 
 test('prerendered html does not put wechat qr on the first-paint critical path', async () => {
