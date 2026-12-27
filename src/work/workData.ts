@@ -78,9 +78,9 @@ export const workOverviewStats = [
     detail: 'AIChat 放在第一位，其后按业务复杂度进入单项目深度验证',
   },
   {
-    value: '20 张实拍 + 2 录屏 + 2 交互沙盒',
-    label: '真机脱敏、功能复现与可实操引擎沙盒',
-    detail: '含真机支付分录屏、异步出单状态机、低代码 3 合 1 沙盒与 LiveShop 7 屏',
+    value: '20 张实拍 + 3 录屏 + 2 交互沙盒',
+    label: '真机脱敏、实机录屏与可实操引擎沙盒',
+    detail: '含 AIChat 实机录屏、真机支付分录屏、异步出单状态机、低代码 3 合 1 沙盒与 LiveShop 7 屏',
   },
   {
     value: '100% 权责边界透明',
@@ -101,10 +101,10 @@ export const workIndexCards: WorkIndexCard[] = [
     title: 'AIChat · 本地多模型研判与可控长期记忆工作台',
     valuePitch:
       '解决单模型迎合与跨模型来回复制痛点：多模型先独立思考再互相检验，综合时保留未决分歧；本机个人记忆按轮次、按模型授权外发，来源精确到文件行号。',
-    proofItems: ['5 张实机运行图', '多模型互检留分歧', '本轮按模型授权', '引用溯源到行号'],
+    proofItems: ['80s 中文工程字幕录屏', '5 张高清辅助图', '多模型互检留分歧', '本轮按模型授权'],
     thumb: publicAsset('projects/aichat/sources-1440.webp'),
     thumbAlt: 'AIChat 用来源栏核对长期记忆的真实运行截图',
-    ctaLabel: '进入 AIChat 架构与截图',
+    ctaLabel: '进入 AIChat 视频与架构',
   },
   {
     id: 'courier',
@@ -190,10 +190,11 @@ export const aichatCase = {
     hardProblem:
       '单模型回答容易迎合且视角单一，手动在多个 AI 间搬运效率低、结论散落；同时，若把简历、笔记等长期记忆默认塞给外部厂商，既存在隐私失控风险，也让用户无法核对回答依据。',
     whyItMatters:
-      '把“可信度”和“隐私控制权”做成可交互的工程边界：未授权的记忆绝不外发，未达成一致的分歧不被抹平，引用可回溯到具体文件行号并随时停用或纠正。下方 5 张实机截图完整覆盖核心链路。',
+      '把“可信度”和“隐私控制权”做成可交互的工程边界：未授权的记忆绝不外发，未达成一致的分歧不被抹平，引用可回溯到具体文件行号并随时停用或纠正。下方提供 22 秒实机录屏与 5 张细节截图供核验。',
   } satisfies CaseValueTrio,
   stack: aiChat.stack,
   pillars: aiChat.pillars,
+  demo: aiChat.demo satisfies VideoEvidence,
   evidence: aiChat.shots.map((shot) => ({
     id: shot.id,
     title: shot.title,
@@ -206,7 +207,7 @@ export const aichatCase = {
     aspect: 'desktop' as const,
   })),
   evidenceNote:
-    '以上 5 张均为 AIChat 本地运行实拍（2000px 宽屏原图），记忆内容来自本人已审核的长期知识档案。点击图片可进入大图查看器并切换 1:1 原图缩放查看细节文字。',
+    '主舞台为 1440×900 本机实录视频（2.4 MB 按需加载），下方 5 张为 2000px 宽屏辅助截图。点击任一截图可进入大图查看器并切换 1:1 原图核对细节。',
   decisions: [
     {
       index: '01',

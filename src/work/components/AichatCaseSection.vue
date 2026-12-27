@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import AppIcon from '../../components/AppIcon.vue'
 import LazyImg from '../../components/LazyImg.vue'
 import type { LightboxItem } from '../../components/MediaLightbox.vue'
@@ -11,8 +11,43 @@ const emit = defineEmits<{
   openMedia: [payload: { items: LightboxItem[]; startIndex: number; trigger: HTMLElement | null }]
 }>()
 
-const activeIdx = ref(0)
-const activeShot = computed(() => aichatCase.evidence[activeIdx.value] ?? aichatCase.evidence[0])
+const videoRef = ref<HTMLVideoElement | null>(null)
+const activeChapter = ref(0)
+
+function jumpChapter(index: number, seconds: number) {
+  activeChapter.value = index
+  const video = videoRef.value
+  if (!video) return
+  const seekAndPlay = () => {
+    video.currentTime = seconds
+    void video.play().catch(() => {})
+  }
+  if (video.readyState >= 1) {
+    seekAndPlay()
+  } else {
+    video.addEventListener('loadedmetadata', seekAndPlay, { once: true })
+    video.load()
+  }
+}
+
+function openVideoLightbox(event: MouseEvent) {
+  videoRef.value?.pause()
+  emit('openMedia', {
+    items: [
+      {
+        kind: 'video',
+        src: aichatCase.demo.src,
+        poster: aichatCase.demo.poster,
+        title: `${aichatCase.demo.title}（${aichatCase.demo.duration}）`,
+        caption: aichatCase.demo.description,
+        provenance: aichatCase.demo.provenance,
+        chapters: aichatCase.demo.chapters,
+      },
+    ],
+    startIndex: 0,
+    trigger: event.currentTarget as HTMLElement | null,
+  })
+}
 
 function openGallery(startIndex: number, event: MouseEvent) {
   emit('openMedia', {
@@ -55,69 +90,73 @@ function openGallery(startIndex: number, event: MouseEvent) {
       <div id="aichat-shots" class="glass-panel replay-workbench">
         <div class="replay-top">
           <div>
-            <span class="eyebrow">REAL RUNNING UI · 5 HD SCREENS</span>
-            <h2 class="replay-title">高清运行截图 · 工作台、授权、来源、独立思考与综合留分歧</h2>
+            <span class="eyebrow">REAL RUNNING DEMO · VIDEO FIRST</span>
+            <h2 class="replay-title">实机演示录屏（主展示） · 工作台、互检抽屉、长期记忆与历史档案</h2>
           </div>
-          <div class="replay-tabs" role="tablist" aria-label="切换 AIChat 真实运行截图">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            aria-label="放大播放 AIChat 实机演示视频"
+            @click="openVideoLightbox($event)"
+          >
+            <AppIcon name="expand" :size="13" />
+            <span>影院模式 / 分章播放</span>
+          </button>
+        </div>
+
+        <div class="optical-frame video-primary">
+          <div class="optical-frame-bar">
+            <span class="optical-dots"><span /><span /><span /></span>
+            <span class="optical-bar-label">
+              {{ aichatCase.demo.duration }} · {{ aichatCase.demo.provenance }}
+            </span>
+          </div>
+          <video
+            ref="videoRef"
+            class="demo-video"
+            controls
+            preload="none"
+            playsinline
+            :poster="aichatCase.demo.poster"
+            :src="aichatCase.demo.src"
+          />
+        </div>
+
+        <div class="replay-tabs" role="group" aria-label="AIChat 演示视频章节跳转">
+          <button
+            v-for="(chapter, idx) in aichatCase.demo.chapters"
+            :key="chapter.timeText"
+            type="button"
+            class="replay-tab"
+            :class="{ 'is-active': activeChapter === idx }"
+            @click="jumpChapter(idx, chapter.seconds)"
+          >
+            <span class="mono">{{ chapter.timeText }}</span>
+            <span>{{ chapter.label }}</span>
+          </button>
+        </div>
+
+        <div class="supporting-gallery">
+          <div class="supporting-head">
+            <span class="mono supporting-kicker">SUPPORTING SCREENS · 5 张 2000px 辅助原图（点击 1:1 放大）</span>
+          </div>
+          <div class="thumb-list">
             <button
               v-for="(shot, idx) in aichatCase.evidence"
               :key="shot.id"
               type="button"
-              role="tab"
-              :aria-selected="activeIdx === idx"
-              class="replay-tab"
-              :class="{ 'is-active': activeIdx === idx }"
-              @click="activeIdx = idx"
+              class="thumb-item"
+              :aria-label="`放大查看 ${shot.tag}`"
+              @click="openGallery(idx, $event)"
             >
-              {{ shot.tag }}
-            </button>
-          </div>
-        </div>
-
-        <div class="replay-main">
-          <div class="optical-frame replay-primary">
-            <div class="optical-frame-bar">
-              <span class="optical-dots"><span /><span /><span /></span>
-              <span class="optical-bar-label">{{ activeShot.tag }} · {{ activeShot.provenance }}</span>
-            </div>
-            <button
-              type="button"
-              class="optical-media-btn"
-              :aria-label="`放大查看 ${activeShot.tag}`"
-              @click="openGallery(activeIdx, $event)"
-            >
-              <LazyImg :src="activeShot.src" :alt="activeShot.alt" :width="2000" :height="990" />
-              <span class="optical-zoom-hint">
-                <AppIcon name="expand" :size="12" />
-                <span>点击放大 / 1:1 原图</span>
+              <LazyImg :src="shot.src" :alt="shot.alt" :width="320" :height="160" />
+              <span class="thumb-meta">
+                <span class="mono thumb-tag">{{ shot.tag }}</span>
+                <span class="thumb-title">{{ shot.title }}</span>
               </span>
             </button>
           </div>
-
-          <div class="replay-sidebar">
-            <div class="active-shot-info">
-              <span class="badge badge-violet">{{ activeShot.provenance }}</span>
-              <h3 class="shot-heading">{{ activeShot.title }}</h3>
-              <p class="shot-desc">{{ activeShot.caption }}</p>
-            </div>
-            <div class="thumb-list">
-              <button
-                v-for="(shot, idx) in aichatCase.evidence"
-                :key="shot.id"
-                type="button"
-                class="thumb-item"
-                :class="{ 'is-active': activeIdx === idx }"
-                @click="activeIdx = idx"
-              >
-                <LazyImg :src="shot.src" :alt="shot.title" :width="160" :height="80" />
-                <span class="thumb-meta">
-                  <span class="mono thumb-tag">{{ shot.tag }}</span>
-                  <span class="thumb-title">{{ shot.title }}</span>
-                </span>
-              </button>
-            </div>
-            <p class="provenance-note">{{ aichatCase.evidenceNote }}</p>
-          </div>
+          <p class="provenance-note">{{ aichatCase.evidenceNote }}</p>
         </div>
       </div>
 
@@ -127,7 +166,7 @@ function openGallery(startIndex: number, event: MouseEvent) {
         <ol class="arch-list">
           <li>
             <strong>前端工作台（React 19 + TypeScript + Vite）</strong>
-            采用三栏对话布局（会话列表 / 主结论区 / 来源与思考详情侧栏），主界面优先展示可读结论，独立思考原文、互检过程与记忆来源按需展开。
+            采用深色现代三栏工作台布局（会话列表 / 主结论区 / 来源与思考详情侧栏），主界面优先展示可读结论，独立思考原文、互检过程与记忆来源按需展开。
           </li>
           <li>
             <strong>多模型回合编排</strong>
@@ -249,13 +288,23 @@ function openGallery(startIndex: number, event: MouseEvent) {
   color: var(--ink-primary);
 }
 
+.demo-video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  background: #070d1c;
+}
+
 .replay-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .replay-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 7px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-subtle);
@@ -272,41 +321,22 @@ function openGallery(startIndex: number, event: MouseEvent) {
   color: #ffffff;
 }
 
-.replay-main {
+.supporting-gallery {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 10px;
+  padding-top: 4px;
 }
 
-.replay-primary img {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #070d1c;
+.supporting-kicker {
+  font-size: 11.5px;
+  color: var(--ink-muted);
 }
 
-.replay-sidebar {
-  display: grid;
-  gap: 12px;
-}
-
-.active-shot-info,
 .thumb-meta {
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 
-.active-shot-info {
-  justify-items: start;
-}
-
-.shot-heading {
-  margin: 0;
-  font-size: 16px;
-  color: var(--ink-primary);
-}
-
-.shot-desc,
 .provenance-note,
 .arch-list {
   margin: 0;
@@ -331,9 +361,11 @@ function openGallery(startIndex: number, event: MouseEvent) {
   text-align: left;
   cursor: pointer;
   align-content: start;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.thumb-item.is-active {
+.thumb-item:hover,
+.thumb-item:focus-visible {
   border-color: rgba(240, 147, 92, 0.7);
   background: rgba(240, 147, 92, 0.1);
 }
@@ -354,8 +386,9 @@ function openGallery(startIndex: number, event: MouseEvent) {
 }
 
 .thumb-title {
-  font-size: 12.5px;
+  font-size: 12.2px;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--ink-primary);
 }
 

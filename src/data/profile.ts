@@ -6,14 +6,14 @@ export const profile = {
   positioning: POSITIONING,
   role: POSITIONING,
   chineseRole: POSITIONING,
-  experience: '7 年商业交付',
-  location: '苏 / 沪 / 杭 / 锡 · 随时到岗',
-  headlineTop: '高级前端工程师',
-  headlineBottom: '全栈与 AI 工程化落地',
+  experience: '7 年商业前端',
+  location: '上海 / 北京 · 支持视频面本地实操 · 随时到岗',
+  headlineTop: 'AI 应用全栈工程师',
+  headlineBottom: '资深全栈技术白皮书',
   decisionBar: HERO_DECISION_BAR,
-  intro: '专注复杂 Vue 中后台架构治理、多端商业交付与可控 AI 工程化落地。',
+  intro: '专注大模型不可靠层治理、本地持久化一致性与复杂 B 端端到端工程交付。',
   description:
-    '覆盖上市公司微前端数据平台渐进治理（二次构建 300s→30s）、微信支付分异步出单、低代码统一数据层，以及具备独立验证与断点恢复能力的 AI Agent 守护系统。',
+    '覆盖 3 款独立稳定交付 AI 应用（AIChat / NovaWing / OfferFlow，5,249 条自动化用例）与 7 年上市公司微前端数据平台、多端商业中台架构治理经验。',
   email: '2661043132@qq.com',
   phone: '18352517082',
   statement: '代码可以生成，交付需要判断。',
@@ -49,6 +49,6 @@ export const profile = {
   meta: {
     title: `魏建军 · ${POSITIONING}`,
     description:
-      '7 年高级前端工程师，聚焦 Vue2/3 & TypeScript、Node.js、微前端数据平台架构治理、多端商业交付，以及自研 AI 应用 AIChat。支持在线预览与下载 PDF 简历。',
+      '7 年商业前端与 AI 应用全栈工程师技术白皮书：AIChat / NovaWing / OfferFlow 稳定版本交付、5,249 条自动化用例、矢量架构图与真实工程权衡（ADR）。支持上海/北京视频面试 localhost 现场实操。',
   },
 }

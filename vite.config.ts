@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
             attrs: {
               rel: 'preload',
               as: 'image',
-              href: '/projects/aichat/sources-1440.webp',
+              href: '/projects/aichat/aichat-poster.webp',
               fetchpriority: 'high',
             },
             injectTo: 'head',

@@ -1,9 +1,9 @@
 import { publicAsset } from '../utils/publicAsset.ts'
 
-export const POSITIONING = '高级前端工程师 · 全栈与 AI 工程化'
+export const POSITIONING = 'AI 应用全栈工程师 · 7 年商业前端架构'
 export const HERO_DECISION_BAR =
-  '7年商业交付 · Vue2/3 & TS / Node.js / AI Agent · 上市公司数据平台构建 300s→30s · 意向苏/沪/杭/锡 · 随时到岗'
-export const AVAILABILITY_STATUS = '当前状态：开放新机会（苏 / 沪 / 杭 / 锡 · 随时到岗）'
+  '7年商业前端 · 3款AI应用稳定版交付 · 5,249条自动化用例 · 京沪支持视频面本地实操 · 随时到岗'
+export const AVAILABILITY_STATUS = '当前状态：开放新机会（上海 / 北京 / Remote · 随时到岗）'
 export const AVAILABILITY_HINT = '欢迎备注公司与岗位直接沟通，也可直接查看或下载完整 PDF 简历。'
 
 export const RESUME_FILENAME = '魏建军-资深7年前端-18352517082.pdf'

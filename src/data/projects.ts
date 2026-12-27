@@ -69,7 +69,7 @@ export const heroStageItems: HeroStageItem[] = [
     layout: 'desktop',
     alt: 'AIChat 回答「我是谁」，右侧来源栏列出已审核长期记忆的文件与行号，并支持停用和纠正',
     highlight: '解决单模型迎合与跨模型来回复制痛点：多模型交叉检验并保留分歧，个人资料按轮次按模型授权外发。',
-    actionLabel: '查看 AIChat 架构与高清截图',
+    actionLabel: '查看 AIChat 实机视频与架构',
     actionHref: links.workAichat,
   },
   {
@@ -319,6 +319,24 @@ export const aiChat = {
       text: 'React 19 + TypeScript 工作台与 NestJS + Express API 解耦，SQLite（WAL）持久化会话与运行轨迹；授权绑定当次请求由服务端复核，未用记忆或联网时直接标明边界。',
     },
   ],
+  demo: {
+    id: 'aichat-demo',
+    title: 'AIChat 实机运行演示 · 多模型互检、三态记忆与混合检索',
+    duration: '01:20',
+    src: publicAsset('projects/aichat/aichat.mp4'),
+    poster: publicAsset('projects/aichat/aichat-poster.webp'),
+    provenance: '1440×900 本机实录 · 含中文工程字幕 · 按需播放（3.98 MB）',
+    description:
+      '80 秒完整走查 AIChat 深色桌面工作台：多模型独立作答与交叉互检、M/M0/P 三态记忆切换、FTS5 + instr() 混合检索与三栏档案、断连子进程回收、35 题 92.3% 离线评测及 1,211 条测试全绿。',
+    chapters: [
+      { timeText: '00:00', seconds: 0, label: '多模型 AI 群聊协同' },
+      { timeText: '00:17', seconds: 17, label: 'M / M0 / P 三态记忆切换' },
+      { timeText: '00:36', seconds: 36, label: 'FTS5 + instr() 混合检索' },
+      { timeText: '00:54', seconds: 54, label: '异常中断与子进程回收' },
+      { timeText: '01:03', seconds: 63, label: '35 题离线评测 92.3%' },
+      { timeText: '01:11', seconds: 71, label: '1,211 条测试全绿' },
+    ],
+  },
   shots: [
     {
       id: 'desk',
@@ -373,7 +391,7 @@ export const aiChat = {
   ] satisfies AiChatShot[],
   stack: ['React 19', 'TypeScript', 'NestJS', 'SQLite', '多模型回合编排', '本轮记忆授权'],
   workHref: links.workAichat,
-  ctaLabel: '查看架构与高清截图',
+  ctaLabel: '进入视频演示与架构详情',
 }
 
 export const novaWing = {
